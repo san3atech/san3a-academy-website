@@ -1,5 +1,12 @@
 # San3a Academy website · صنعة أكاديمي
 
+> **Live at https://san3aacademy.com** (GitHub Pages; the custom domain is set in Settings → Pages). Changes to
+> `main` are published by the *Build & deploy (GitHub Pages)* workflow; if a change doesn't show within a few
+> minutes, run it from Actions → *Build & deploy (GitHub Pages)* → *Run workflow*. A copy is also built on
+> Cloudflare Workers at san3a-academy-website.san3atech.workers.dev (see `wrangler.jsonc`); its canonical links
+> point to san3aacademy.com. The domain and its DNS are at GoDaddy: the apex has GitHub Pages' four `A` records
+> (185.199.108–111.153) and `www` is a `CNAME` to `san3atech.github.io`.
+
 The public website of **San3a Academy**: a multi-page, bilingual (English default, Arabic under `/ar/`) site in the direction of Udacity (program catalog, rich program pages, audience "schools", partners/enterprise, blog), built on the **San3a Academy Brand Manual v1.2**.
 
 It is built and hosted **in the cloud**. Every push to `main` triggers GitHub Actions, which builds the site and publishes it to GitHub Pages. Nothing has to be built on anyone's computer.
