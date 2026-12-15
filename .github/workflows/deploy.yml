@@ -86,9 +86,12 @@ jobs:
 
       - name: Build
         shell: bash # -eo pipefail: a failed build must fail this step even though it is piped through tee
+        # SITE_ORIGIN (canonical links, hreflang, sitemap) is the repository variable SITE_ORIGIN when set
+        # (https://san3aacademy.com); otherwise the address GitHub Pages reports, which is http:// whenever
+        # HTTPS isn't enforced (for example while a new certificate is being issued).
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
+          SITE_ORIGIN: ${{ vars.SITE_ORIGIN || steps.pages.outputs.origin }}
         run: npm run build 2>&1 | tee build.log
 
       - name: Check links and SEO
@@ -97,7 +100,7 @@ jobs:
         shell: bash
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
+          SITE_ORIGIN: ${{ vars.SITE_ORIGIN || steps.pages.outputs.origin }}
         run: |
           npm run check:links 2>&1 | tee -a build.log
           npm run check:seo 2>&1 | tee -a build.log
