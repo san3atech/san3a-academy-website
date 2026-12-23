@@ -34,7 +34,7 @@ const gridClass = list.length === 2 ? 'grid grid-2' : 'grid grid-3';
 const allHref = lp(lang, list.length > 2 ? `/programs/?audience=${audience}` : '/programs/');
 ---
 <Base lang={lang} title={c.seoTitle || c.title} description={c.seoDescription || c.lead} path={`/${audience}/`} image={A.image} audience={audience}>
-  <section class="page-hero" data-audience={audience}>
+  <section data-section="hero" class="page-hero" data-audience={audience}>
     <HeroBg src={A.image} focus={A.imageFocus} />
     <div class="container">
       <Breadcrumb lang={lang} items={[{ label: L.home, href: '/' }, { label: L[`nav_${audience}`] }]} />
@@ -49,7 +49,7 @@ const allHref = lp(lang, list.length > 2 ? `/programs/?audience=${audience}` : '
   </section>
 
   {c.why && (
-    <section class="section">
+    <section data-section="why" class="section">
       <div class="container">
         <div class="section-head"><div>
           <span class="eyebrow"><span class="diamond"></span>{c.whyEyebrow || (lang === 'ar' ? 'ليه صنعة' : 'Why San3a')}</span>
@@ -91,7 +91,7 @@ const allHref = lp(lang, list.length > 2 ? `/programs/?audience=${audience}` : '
   </section>
 
   {A.gallery && A.gallery.length > 0 && (
-    <section class="section section--tight">
+    <section data-section="gallery" class="section section--tight">
       <div class="container">
         <div class="grid grid-3">
           {A.gallery.map((g, i) => <Img class="rounded img-cover reveal" style={`aspect-ratio:4/3;object-position:${(A.galleryFocus || [])[i] || '50% 50%'}`} src={g} alt={altFor(g, lang)} sizes="(max-width: 680px) calc(100vw - 32px), (max-width: 1024px) 50vw, 380px" loading="lazy" decoding="async" />)}
@@ -101,7 +101,7 @@ const allHref = lp(lang, list.length > 2 ? `/programs/?audience=${audience}` : '
   )}
 
   {st.length > 0 && (
-    <section class="section">
+    <section data-section="stories" class="section">
       <div class="container">
         <div class="section-head"><div><span class="eyebrow"><span class="diamond"></span>{L.nav_stories}</span><h2 class="h-xl">{lang === 'ar' ? 'من مجتمعنا' : 'From our community'}</h2></div>
           <a class="link-arrow" href={lp(lang, '/stories/')}>{L.all_stories} <Icon name="arrow" class="arrow" /></a></div>
@@ -119,7 +119,7 @@ const allHref = lp(lang, list.length > 2 ? `/programs/?audience=${audience}` : '
   )}
 
   {c.faq && c.faq.length > 0 && (
-    <section class="section section--alt">
+    <section data-section="faq" class="section section--alt">
       <div class="container">
         <div class="section-head"><div><span class="eyebrow"><span class="diamond"></span>{L.faq}</span><h2 class="h-xl">{L.faq_title}</h2></div></div>
         <Faq items={c.faq} />
@@ -127,7 +127,7 @@ const allHref = lp(lang, list.length > 2 ? `/programs/?audience=${audience}` : '
     </section>
   )}
 
-  <section class="section section--tight">
+  <section data-section="cta_band" class="section section--tight">
     <div class="container">
       <CtaBand title={c.ctaTitle || L.blog_cta_title} text={c.ctaText}>
         {/* the band's main button goes where the page's promise is kept: an apply form, or the programs */}

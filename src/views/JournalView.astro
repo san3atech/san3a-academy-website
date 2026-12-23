@@ -130,7 +130,7 @@ const chapters = j.parts.map((p, k) => ({ key: p.key, n: k + 1, title: partTitle
 ---
 <Base lang={lang} title={seoTitle} description={desc} path={`/blog/journals/${j.slug}/`} image={j.og} imageAlt={j.og ? T.photo(title) : undefined} schema={schema} noindex={j.thin} type="article">
   <article class="jr" data-journal data-copied={T.copied}>
-    <header class="jr-hero" data-jr-hero>
+    <header class="jr-hero" data-jr-hero data-section="hero">
       <div class:list={['container', 'jr-hero-in', !j.cover && 'jr-hero-in--one']}>
         <div class="jr-hero-txt">
           <Breadcrumb lang={lang} items={[{ label: L.home, href: '/' }, { label: L.nav_blog, href: '/blog/' }, { label: T.journals, href: '/blog/journals/' }, { label: title, lang: 'en' }]} />
@@ -139,7 +139,7 @@ const chapters = j.parts.map((p, k) => ({ key: p.key, n: k + 1, title: partTitle
           <p class="jr-by">{T.by} <b lang="en" dir="auto">{j.name}</b><span class="jr-dot" aria-hidden="true">·</span>{T.fp}</p>
           {tags.length > 0 && <ul class="jr-tags">{tags.map((t) => <li>{t}</li>)}</ul>}
           <div class="jr-actions">
-            {demoHref && <a class="btn btn-primary" href={demoHref} target="_blank" rel="noopener"><Icon name="play" />{T.demo}<span class="sr-only"> ({L.new_tab})</span></a>}
+            {demoHref && <a class="btn btn-primary" href={demoHref} target="_blank" rel="noopener" data-video-id={j.demo?.yt || j.demo?.drive}><Icon name="play" />{T.demo}<span class="sr-only"> ({L.new_tab})</span></a>}
             <a class="btn btn-outline" href={j.source} target="_blank" rel="noopener">{T.full}<span class="sr-only"> ({L.new_tab})</span></a>
           </div>
         </div>
@@ -236,7 +236,7 @@ const chapters = j.parts.map((p, k) => ({ key: p.key, n: k + 1, title: partTitle
                   </a>
                 )
                 : b.t === 'video' && b.drive ? (
-                  <a class="jr-vid jr-vid--link reveal" dir={ar ? 'rtl' : 'ltr'} href={`https://drive.google.com/file/d/${b.drive}/view`} target="_blank" rel="noopener">
+                  <a class="jr-vid jr-vid--link reveal" dir={ar ? 'rtl' : 'ltr'} href={`https://drive.google.com/file/d/${b.drive}/view`} target="_blank" rel="noopener" data-video-id={b.drive}>
                     <span class="jr-vid-play"><Icon name="play" /></span>
                     <span class="jr-vid-t"><b lang={lang}>{T.videoDrive}{nVid > 1 && <span class="sr-only"> {num(b.n)} {T.lbOf} {num(nVid)}</span>}</b><small lang={lang}>{T.driveSub}</small></span>
                     <Icon name="arrow" class="jr-vid-go" />
@@ -272,7 +272,7 @@ const chapters = j.parts.map((p, k) => ({ key: p.key, n: k + 1, title: partTitle
   </article>
 
   {related.length > 0 && (
-    <section class="section section--alt jr-rel" aria-labelledby="jr-rel-h">
+    <section data-section="related" class="section section--alt jr-rel" aria-labelledby="jr-rel-h">
       <div class="container">
         <div class="section-head"><div><h2 class="h-xl" id="jr-rel-h">{T.related}</h2></div>
           <a class="link-arrow" href={lp(lang, '/blog/journals/')}>{T.all} <Icon name="arrow" class="arrow" /></a>
@@ -291,7 +291,7 @@ const chapters = j.parts.map((p, k) => ({ key: p.key, n: k + 1, title: partTitle
     </section>
   )}
 
-  <section class="section section--night jr-cta">
+  <section data-section="cta_band" class="section section--night jr-cta">
     <div class="container jr-cta-in">
       <div>
         <span class="eyebrow"><span class="diamond"></span>{T.ctaK}</span>

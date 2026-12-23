@@ -34,7 +34,7 @@ const stats = fillDeep([
 const seoTitle = ar ? 'قصص الخريجين: دبلومة الميكر وGirls Make' : 'Student Stories: Maker Diploma & Girls Make Alumni';
 ---
 <Base lang={lang} title={seoTitle} description={ar ? 'قصص متعلمي صنعة أكاديمي من خريجي دبلومة الميكر وGirls Make والمدرسين: بنوا إيه بإيديهم، وراحوا فين بعدها.' : 'Stories from San3a Academy learners: Maker Diploma and Girls Make alumni and educators on what they built and where they went next.'} path="/stories/" image={HERO}>
-  <section class="page-hero">
+  <section data-section="hero" class="page-hero">
     <HeroBg src={HERO} />
     <div class="container">
       <Breadcrumb lang={lang} items={[{ label: L.home, href: '/' }, { label: L.nav_stories }]} />
@@ -44,7 +44,7 @@ const seoTitle = ar ? 'قصص الخريجين: دبلومة الميكر وGirl
     </div>
     <div class="stripe-edge" aria-hidden="true"></div>
   </section>
-  <section class="section section--tight stories-stats">
+  <section data-section="stats" class="section section--tight stories-stats">
     <div class="container">
       <ul class="sstats">
         {stats.map((st, k) => (
@@ -54,7 +54,7 @@ const seoTitle = ar ? 'قصص الخريجين: دبلومة الميكر وGirl
     </div>
   </section>
 
-  <section class="section" style="padding-top:clamp(24px,4vw,48px)">
+  <section data-section="stories" class="section" style="padding-top:clamp(24px,4vw,48px)">
     <div class="container">
       {stories.length === 0 && <p class="empty">{ar ? 'القصص قريبًا.' : 'Stories coming soon.'}</p>}
       {featured && <StoryCard story={featured} lang={lang} featured headingLevel="h2" />}
@@ -73,7 +73,7 @@ const seoTitle = ar ? 'قصص الخريجين: دبلومة الميكر وGirl
     </div>
   </section>
 
-  <section class="section section--tight">
+  <section data-section="cta_band" class="section section--tight">
     <div class="container">
       <CtaBand title={ar ? 'قصتك ممكن تبقى الجاية' : 'Your story could be next'}>
         <a class="btn btn-white btn-lg" href={lp(lang, '/programs/')}>{L.explore_programs} <Icon name="arrow" class="arrow" /></a>

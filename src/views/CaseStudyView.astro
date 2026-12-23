@@ -49,7 +49,7 @@ const schema = {
 const mail = `mailto:${site.email}?subject=${encodeURIComponent(ar ? 'شراكة مع صنعة أكاديمي' : 'Partnership with San3a Academy')}`;
 ---
 <Base lang={lang} title={c.title} description={c.seoDescription || c.summary} path={path} image={cs.image} audience={cs.audience} type="article" schema={schema}>
-  <section class="cs-hero" data-audience={cs.audience}>
+  <section data-section="hero" class="cs-hero" data-audience={cs.audience}>
     <!-- brand shapes: the background X and the bar beside the photo (two per layout) -->
     <div class="cs-deco" aria-hidden="true">
       <Shapes variant="x" class="cs-x" />
@@ -86,7 +86,7 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(ar ? 'شراكة
   </section>
 
   {has(c.facts) && (
-    <section class="cs-facts-wrap">
+    <section data-section="facts" class="cs-facts-wrap">
       <div class="container">
         <dl class="cs-facts" style={`--cols:${cols(c.facts.length)}`}>
           {c.facts.map((f) => (<div><dt><span class="dmd" aria-hidden="true"></span>{f.label}</dt><dd>{f.value}</dd></div>))}
@@ -96,7 +96,7 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(ar ? 'شراكة
   )}
 
   {c.challenge && (
-    <section class="section">
+    <section data-section="challenge" class="section">
       <div class="container cs-split">
         <div class="cs-callout reveal">
           <span class="eyebrow"><span class="diamond"></span>{ar ? 'نقطة البداية' : 'The challenge'}</span>
@@ -108,7 +108,7 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(ar ? 'شراكة
   )}
 
   {c.approach && has(c.approach.steps) && (
-    <section class="section section--alt">
+    <section data-section="approach" class="section section--alt">
       <div class="container">
         <div class="section-head"><div>
           <span class="eyebrow"><span class="diamond"></span>{ar ? 'كيف عملنا' : 'The approach'}</span>
@@ -129,7 +129,7 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(ar ? 'شراكة
   )}
 
   {has(c.components) && (
-    <section class="section">
+    <section data-section="design" class="section">
       <div class="container">
         <div class="section-head"><div>
           <span class="eyebrow"><span class="diamond"></span>{ar ? 'تصميم البرنامج' : 'Program design'}</span>
@@ -149,7 +149,7 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(ar ? 'شراكة
   )}
 
   {has(c.outcomes) && (
-    <section class="cs-outcomes stripes">
+    <section data-section="outcomes" class="cs-outcomes stripes">
       <div class="container">
         <div class="cs-outcomes-head">
           <span class="eyebrow" style="color:#fff"><span class="diamond"></span>{ar ? 'النتائج' : 'Outcomes'}</span>
@@ -168,7 +168,7 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(ar ? 'شراكة
   )}
 
   {(has(c.timeline) || c.quote) && (
-    <section class="section">
+    <section data-section="milestones" class="section">
       <div class="container cs-tl-grid">
         {has(c.timeline) && (
           <div>
@@ -191,7 +191,7 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(ar ? 'شراكة
   )}
 
   {has(cs.gallery) && (
-    <section class="section section--tight">
+    <section data-section="gallery" class="section section--tight">
       <div class="container">
         <div class="cs-gallery">
           {cs.gallery.slice(0, 4).map((g, i) => {
@@ -210,7 +210,7 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(ar ? 'شراكة
   )}
 
   {(c.partnership || c.next) && (
-    <section class="section section--alt">
+    <section data-section="partnership" class="section section--alt">
       <div class="container grid grid-2">
         {c.partnership && (
           <div class="cs-card reveal">
@@ -236,17 +236,17 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(ar ? 'شراكة
     </section>
   )}
 
-  <section class="section section--tight">
+  <section data-section="cta_band" class="section section--tight">
     <div class="container">
       <CtaBand title={ar ? 'هل نبني برنامجًا مماثلًا معكم؟' : 'Build a program like this with us'} text={ar ? 'حدّثونا عن مؤسستكم ومتعلميكم، وسنعود إليكم باقتراح خلال يومَي عمل.' : 'Tell us about your organisation and learners — we reply within two working days with a proposal.'}>
         <a class="btn btn-white btn-lg" href={lp(lang, '/partners/#enquire')} data-track="partner_click">{ar ? 'تواصلوا مع فريق الشراكات' : 'Talk to our partnerships team'} <Icon name="arrow" class="arrow" /></a>
-        <a class="btn btn-outline btn-lg cs-cta-mail" style="color:#fff" href={mail} data-track="partner_email"><Icon name="mail" style="width:20px;height:20px" /><span class="ltr">{site.email}</span></a>
+        <a class="btn btn-outline btn-lg cs-cta-mail" style="color:#fff" href={mail}><Icon name="mail" style="width:20px;height:20px" /><span class="ltr">{site.email}</span></a>
       </CtaBand>
     </div>
   </section>
 
   {related.length > 0 && (
-    <section class="section section--alt">
+    <section data-section="more_cases" class="section section--alt">
       <div class="container">
         <div class="section-head"><div>
           <span class="eyebrow"><span class="diamond"></span>{ar ? 'قصص شراكة أخرى' : 'More case studies'}</span>

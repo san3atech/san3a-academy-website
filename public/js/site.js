@@ -11,6 +11,9 @@
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var AR_D = '٠١٢٣٤٥٦٧٨٩';
   var toLatin = function (t) { return t.replace(/[٠-٩]/g, function (c) { return String(AR_D.indexOf(c)); }); };
+  // a phone number: 7+ digits (Latin, Arabic-Indic or Persian), maybe with spaces, dots, dashes or brackets between.
+  // Analytics never sends one (button text, search words).
+  var PHONE_RUN = /\+?[0-9٠-٩۰-۹][0-9٠-٩۰-۹\s().+-]{5,}[0-9٠-٩۰-۹]/;
   var parseNum = function (text) {
     var m = String(text).match(/^(\D{0,6}?)([\d٠-٩][\d٠-٩,٬.]*)(\D{0,12})$/);
     if (!m) return null;
@@ -844,7 +847,7 @@
           if (n === 0) {
             KEYS.forEach(function (k) {
               var chip = state[k] !== 'all' && chipFor(k, state[k]);
-              if (chip) removable(chip.dataset.label, function () { state[k] = 'all'; });
+              if (chip) removable(chip.dataset.label, function () { state[k] = 'all'; track('program_filter', { filter_name: k, filter_value: 'all' }); });
             });
             if (state.q.trim()) removable('“' + state.q.trim() + '”', function () { state.q = ''; if (input) input.value = ''; });
           }
@@ -871,18 +874,36 @@
     chips.forEach(function (b) {
       b.addEventListener('click', function () {
         if (b.getAttribute('aria-disabled') === 'true') return;
-        state[b.dataset.filter] = b.dataset.value;
+        var k = b.dataset.filter, v = b.dataset.value, was = state[k];
+        state[k] = v;
         render(); reveal();
+        if (v !== was) track('program_filter', { filter_name: k, filter_value: v }); // the chip's own value: the same in both languages
       });
     });
+    // a search is reported once the visitor stops typing (1.5 s, or Enter, or leaving the box), when it has 3
+    // letters or more, and once per search; never when it looks like an email address or a phone number
+    var searched = Object.create(null), searchT = 0, LETTER;
+    try { LETTER = new RegExp('[\\p{L}\\p{N}]', 'gu'); } catch (e) { LETTER = /[0-9a-z\u0621-\u064A]/gi; }
+    var reportSearch = function () {
+      clearTimeout(searchT); searchT = 0;
+      var term = String(state.q || '').replace(/\s+/g, ' ').trim().toLowerCase();
+      if ((term.match(LETTER) || []).length < 3 || searched[term] || /@/.test(term) || PHONE_RUN.test(term)) return;
+      searched[term] = 1;
+      track('view_search_results', { search_term: term.slice(0, 100) });
+    };
     if (input) {
-      input.addEventListener('input', function () { state.q = input.value; render(); });
+      input.addEventListener('input', function () { state.q = input.value; render(); clearTimeout(searchT); searchT = setTimeout(reportSearch, 1500); });
       input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { input.blur(); reveal(); } });
+      input.addEventListener('blur', function () { if (searchT) reportSearch(); });
     }
     if (moreBtn) moreBtn.addEventListener('click', function () { setMore(moreBtn.getAttribute('aria-expanded') !== 'true'); });
     setMore(MORE.some(function (k) { return state[k] !== 'all'; }) || filtersEl.classList.contains('more-open'));
     var clear = d.querySelector('[data-clear]');
-    if (clear) clear.addEventListener('click', function () { state = fresh(); if (input) input.value = ''; render(); settle(); });
+    if (clear) clear.addEventListener('click', function () {
+      var had = KEYS.some(function (k) { return state[k] !== 'all'; });
+      state = fresh(); if (input) input.value = ''; render(); settle();
+      if (had) track('program_filter', { filter_name: 'all', filter_value: 'all' }); // "Clear all": every filter back to all
+    });
     render();
   }
 
@@ -1099,9 +1120,15 @@
     });
   }
 
-  // ---- analytics: funnel events (no personal data is ever sent) ----
+  // ---- analytics: funnel events. Never personal data: no names, email addresses, phone numbers, form answers
+  // or messages. Pages for children, and the Girls Make pages about them, send nothing at all (<html
+  // data-no-analytics>, src/lib/analytics.js). A click sends one event at most. ----
   var program = d.body.getAttribute('data-program') || undefined;
+  var trackOff = d.documentElement.hasAttribute('data-no-analytics');
+  var LEAD = {}; // Tally form id → the kind of lead it brings (generate_lead's method), from src/lib/analytics.js
+  try { LEAD = JSON.parse(d.body.getAttribute('data-lead-forms') || '{}') || {}; } catch (e) { /* the lead goes without its kind */ }
   function track(name, extra) {
+    if (trackOff) return;
     var data = Object.assign({ program: program, page_language: d.documentElement.lang }, extra || {});
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push(Object.assign({ event: name }, data));
@@ -1113,9 +1140,42 @@
       else window.fbq('trackCustom', name, data);
     }
   }
+  // other scripts (journal.js) report through this one, so the same rules apply to them
+  d.addEventListener('san3a:track', function (e) { if (e.detail && e.detail.name) track(e.detail.name, e.detail.params); });
+  // where on the page a click happened: a short English name, the same in both languages. Page sections carry
+  // it (data-section); the site's own bars are named here; anything else takes its nearest English id.
+  var BARS = [['[data-wa]', 'whatsapp_chat'], ['.announce', 'announcement'], ['[data-drawer]', 'menu'], ['.site-header', 'header'], ['.site-footer', 'footer'], ['[data-mobile-apply]', 'apply_bar'], ['[data-subnav]', 'subnav']];
+  var sectionOf = function (el) {
+    var sec = el.closest('[data-section]');
+    if (sec) return sec.getAttribute('data-section');
+    for (var i = 0; i < BARS.length; i++) if (el.closest(BARS[i][0])) return BARS[i][1];
+    var idEl = el.parentElement && el.parentElement.closest('main [id]');
+    return idEl ? idEl.id.replace(/-h$/, '').replace(/[^a-z0-9]+/gi, '_').toLowerCase() : 'main';
+  };
+  // where a link goes: the path and #hash only, never the address or a ?query
+  var pathHash = function (a) { try { var u = new URL(a.getAttribute('href'), location.href); return u.pathname + u.hash; } catch (e) { return undefined; } };
+  // a button's own words, without any email address or phone number in them (the Copy buttons name what they copy)
+  var labelOf = function (el) {
+    var txt = (((el.labels && el.labels[0]) || el).textContent || '').replace(/\S+@\S+/g, ' ').replace(new RegExp(PHONE_RUN.source, 'g'), ' ');
+    return txt.replace(/\s+/g, ' ').trim().slice(0, 60) || undefined;
+  };
+  // links that open a WhatsApp chat (not WhatsApp's own web pages)
+  var WA_LINK = /^(?:https?:)?\/\/(?:wa\.me\/|api\.whatsapp\.com\/send|web\.whatsapp\.com\/send|chat\.whatsapp\.com\/)|^whatsapp:/i;
   d.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('[data-track]');
-    if (a) track(a.getAttribute('data-track'), { link_text: (((a.labels && a.labels[0]) || a).textContent || '').trim().slice(0, 60) });
+    var el = e.target;
+    if (!el || !el.closest || el.closest('[data-wa]')) return; // the WhatsApp chat reports its own events (below)
+    var a = el.closest('a[href]'), href = a ? a.getAttribute('href') || '' : '';
+    if (a && (a.hasAttribute('data-yt') || a.hasAttribute('data-video-id'))) return; // a journal video: journal.js sends video_play
+    if (/^mailto:/i.test(href)) { track('email_click', { section: sectionOf(a) }); return; }
+    if (/^tel:/i.test(href)) { track('phone_click', { section: sectionOf(a) }); return; }
+    if (WA_LINK.test(href)) { track('whatsapp_click', { section: sectionOf(a) }); return; }
+    if (a && a.matches('.lang-switch, .drawer-lang')) { track('language_switch', { page_language: a.getAttribute('hreflang') || undefined }); return; }
+    // "Open the form in a new tab": not a lead (what happens in that tab can't be seen from here)
+    if (a && a.hasAttribute('data-tally-direct')) { track('form_new_tab', { form_id: (href.match(/\/r\/([A-Za-z0-9]+)/) || [])[1] }); return; }
+    var named = el.closest('[data-track]');
+    if (named) { track(named.getAttribute('data-track'), { section: sectionOf(named), link_text: labelOf(named) }); return; }
+    // the main buttons and the program cards
+    if (a && (a.matches('.btn, [data-card]') || a.closest('[data-card]'))) track('cta_click', { cta_target: pathHash(a), section: sectionOf(a) });
   });
   var seen = {};
   window.addEventListener('message', function (e) {
@@ -1128,7 +1188,7 @@
     if (m.event === 'Tally.FormLoaded' && !seen.load) { seen.load = 1; track('form_view', { form_id: formId }); }
     // Tally sends FormPageView page 1 together with FormLoaded, so only a later page counts as a start
     if (m.event === 'Tally.FormPageView' && m.payload && m.payload.page > 1 && !seen.start) { seen.start = 1; track('form_start', { form_id: formId }); }
-    if (m.event === 'Tally.FormSubmitted') track('generate_lead', { form_id: formId });
+    if (m.event === 'Tally.FormSubmitted') track('generate_lead', { form_id: formId, method: Object.prototype.hasOwnProperty.call(LEAD, formId) ? LEAD[formId] : undefined });
   });
   // Single-page forms never reach page 2: the first focus into the form iframe counts as a start.
   window.addEventListener('blur', function () {
@@ -1260,9 +1320,10 @@
     waLink.addEventListener('dragstart', function (e) { e.preventDefault(); });
     // a swipe is not a tap: swallow the click that follows a drag (before the analytics listener sees it)
     waLink.addEventListener('click', function (e) { if (wMoved) { e.preventDefault(); e.stopImmediatePropagation(); wMoved = false; } }, true);
-    // a tap opens (or closes) the chat panel instead of leaving for WhatsApp straight away
+    // a tap opens (or closes) the chat panel instead of leaving for WhatsApp straight away. The widget reports its
+    // own events (the page's click tracking leaves it alone): opening the chat, and each hand-over to WhatsApp.
     if (waPanel && waForm && waText) {
-      waLink.addEventListener('click', function (e) { e.preventDefault(); waSetOpen(!waOpen, false); });
+      waLink.addEventListener('click', function (e) { e.preventDefault(); waSetOpen(!waOpen, false); if (waOpen) track('whatsapp_chat_open', { section: 'whatsapp_chat' }); });
       wa.querySelector('[data-wa-close]').addEventListener('click', function () { waSetOpen(false, true); });
       d.addEventListener('click', function (e) { if (waOpen && !wa.contains(e.target)) waSetOpen(false); });
       wa.querySelectorAll('[data-wa-topic]').forEach(function (b) {
@@ -1290,13 +1351,16 @@
         note.appendChild(d.createTextNode(waForm.getAttribute('data-sent-note') + ' '));
         // the link's own address leaves the message out (analytics records the address of outbound links); a click opens the full one
         var link = d.createElement('a'); link.href = 'https://wa.me/' + wa.getAttribute('data-num'); link.target = '_blank'; link.rel = 'noopener'; link.textContent = waForm.getAttribute('data-sent-link');
-        link.addEventListener('click', function (ev) { ev.preventDefault(); window.open(url, '_blank', 'noopener'); });
+        link.addEventListener('click', function (ev) { ev.preventDefault(); window.open(url, '_blank', 'noopener'); track('whatsapp_click', { section: 'whatsapp_chat', method: 'chat' }); });
         note.appendChild(link);
         waLog.appendChild(out); waLog.appendChild(note);
         waLog.scrollTop = waLog.scrollHeight;
         waText.value = ''; waGrow();
-        track('whatsapp_click', { method: 'chat', topic: waTopic || undefined });
+        track('whatsapp_click', { section: 'whatsapp_chat', method: 'chat', topic: waTopic || undefined });
       });
+    } else {
+      // no chat panel: the button is a plain link to WhatsApp (a swipe never gets here, see above)
+      waLink.addEventListener('click', function () { track('whatsapp_click', { section: 'whatsapp_chat' }); });
     }
   }
 })();

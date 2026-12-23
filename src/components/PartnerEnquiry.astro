@@ -38,15 +38,15 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=$
           </>
         ) : (
           <>
-            <a class="btn btn-primary btn-lg enquire-btn" href={mail} data-track="partner_click"><Icon name="mail" style="width:20px;height:20px" />{ar ? 'ابعت لفريق الشراكات' : 'Email the partnerships team'}</a>
+            <a class="btn btn-primary btn-lg enquire-btn" href={mail}><Icon name="mail" style="width:20px;height:20px" />{ar ? 'ابعت لفريق الشراكات' : 'Email the partnerships team'}</a>
             <p class="enquire-note">{ar ? 'بيفتح رسالة جاهزة فيها الأسئلة دي في برنامج الإيميل عندك.' : 'Opens a ready-made email with these questions in your mail app.'}</p>
           </>
         )}
-        {site.whatsapp && <a class="btn btn-wa enquire-wa" href={waHref(lang, ar ? 'شراكة مع صنعة أكاديمي' : 'a partnership with San3a Academy')} target="_blank" rel="noopener" data-track="partner_whatsapp"><Icon name="whatsapp" />{ar ? 'أو كلّمنا على واتساب' : 'Or chat with us on WhatsApp'}<span class="sr-only"> ({ar ? 'بيفتح في تبويب جديد' : 'opens in a new tab'})</span></a>}
+        {site.whatsapp && <a class="btn btn-wa enquire-wa" href={waHref(lang, ar ? 'شراكة مع صنعة أكاديمي' : 'a partnership with San3a Academy')} target="_blank" rel="noopener"><Icon name="whatsapp" />{ar ? 'أو كلّمنا على واتساب' : 'Or chat with us on WhatsApp'}<span class="sr-only"> ({ar ? 'بيفتح في تبويب جديد' : 'opens in a new tab'})</span></a>}
         <div class="enquire-direct">
           <span class="enquire-label">{ar ? 'أو ابعت من أي إيميل على:' : 'Or write from any inbox to:'}</span>
           <div class="enquire-mail">
-            <a class="ltr" href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}`} data-track="partner_email">{site.email}</a>
+            <a class="ltr" href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}`}>{site.email}</a>
             <CopyText text={site.email} lang={lang} track="partner_copy_email" />
           </div>
         </div>

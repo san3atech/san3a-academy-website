@@ -17,7 +17,7 @@ const progNews = news.filter((n) => n.link === `/programs/${slug}/`).slice(0, 1)
 const guides = posts(lang).filter((p) => p.program === slug).slice(0, 3 - progNews.length);
 ---
 {guides.length + progNews.length > 0 && (
-  <section class="section">
+  <section data-section="reading" class="section">
     <div class="container">
       <div class="section-head">
         <div>

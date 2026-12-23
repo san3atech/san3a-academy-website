@@ -60,7 +60,7 @@ const articleSchema = {
 };
 ---
 <Base lang={lang} title={post.seoTitle || post.title} description={post.description} path={`/blog/${post.slug}/`} image={post.cover} type="article" schema={articleSchema} altPath={hasTranslation ? `/blog/${post.slug}/` : null}>
-  <article>
+  <article data-section="article">
     <header class="section post-head">
       <div class="container post-wrap">
         <Breadcrumb lang={lang} light class="post-bc" items={[
@@ -115,14 +115,14 @@ const articleSchema = {
         </div>
 
         {story && story.quote && (
-          <section class="post-voice" aria-labelledby="post-voice-h">
+          <section data-section="voice" class="post-voice" aria-labelledby="post-voice-h">
             <h2 id="post-voice-h" class="pv-h"><span class="diamond" aria-hidden="true"></span>{L.blog_voice}</h2>
             <StoryCard story={story} lang={lang} />
           </section>
         )}
 
         {post.faq && post.faq.length > 0 && (
-          <section class="post-faq">
+          <section data-section="faq" class="post-faq">
             <h2>{L.faq_title}</h2>
             <Faq items={post.faq} />
           </section>
@@ -161,7 +161,7 @@ const articleSchema = {
     </div>
   </article>
 
-  <section class="section section--tight">
+  <section data-section="cta_band" class="section section--tight">
     <div class="container">
       <div class="cta-band">
         <Shapes variant="cluster" />
@@ -175,7 +175,7 @@ const articleSchema = {
   </section>
 
   {(related.length > 0 || cs) && (
-    <section class="section section--alt">
+    <section data-section="related" class="section section--alt">
       <div class="container">
         <div class="section-head"><div><h2 class="h-xl">{L.blog_related}</h2></div>
           <a class="link-arrow" href={lp(lang, '/blog/')}>{L.nav_blog} <Icon name="arrow" class="arrow" /></a></div>

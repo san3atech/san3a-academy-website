@@ -9,7 +9,7 @@ const { lang, title } = Astro.props;
 const label = title || (lang === 'ar' ? 'الدليل من برامجنا' : 'Proof from our own programs');
 const impact = fillDeep(site.impact); // headline figures come from site.figures
 ---
-<section class="stripes" aria-label={label}>
+<section data-section="stats" class="stripes" aria-label={label}>
   <div class="container" style="padding-block:clamp(36px,5vw,56px)">
     <div class="flex items-center gap-2" style="justify-content:space-between;margin-bottom:8px;flex-wrap:wrap">
       <span class="eyebrow" style="color:#fff;margin:0">{label}</span>

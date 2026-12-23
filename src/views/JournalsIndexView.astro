@@ -47,7 +47,7 @@ const schema = {
 };
 ---
 <Base lang={lang} title={T.seo} description={T.desc} path="/blog/journals/" schema={schema}>
-  <section class="jx-top">
+  <section data-section="top" class="jx-top">
     <div class="container">
       <Breadcrumb lang={lang} light items={[{ label: L.home, href: '/' }, { label: L.nav_blog, href: '/blog/' }, { label: T.title }]} />
       <div class="jx-head">
@@ -86,7 +86,7 @@ const schema = {
     </div>
   </section>
 
-  <section class="jx-sec" aria-labelledby="jx-all">
+  <section data-section="journals" class="jx-sec" aria-labelledby="jx-all">
     <div class="container">
       <div class="jx-bar">
         <h2 class="jx-label" id="jx-all">{T.all}</h2>
@@ -115,7 +115,7 @@ const schema = {
     </div>
   </section>
 
-  <section class="section section--night jx-cta">
+  <section data-section="cta_band" class="section section--night jx-cta">
     <div class="container jx-cta-in">
       <div>
         <span class="eyebrow"><span class="diamond"></span>{T.ctaK}</span>

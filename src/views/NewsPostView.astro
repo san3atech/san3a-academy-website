@@ -60,7 +60,7 @@ const schema = {
 };
 ---
 <Base lang={lang} title={title} description={t(n.summary, lang)} path={`/news/${n.slug}/`} image={photo} type="article" schema={schema}>
-  <article class="section news-post">
+  <article class="section news-post" data-section="article">
     <div class="container news-wrap">
       <Breadcrumb lang={lang} light class="news-bc" items={[{ label: L.home, href: '/' }, { label: L.nav_news, href: '/news/' }, { label: title }]} />
       <div class="nk">
@@ -84,7 +84,7 @@ const schema = {
   </article>
 
   {more.length > 0 && (
-    <section class="section section--alt">
+    <section data-section="more_news" class="section section--alt">
       <div class="container">
         <div class="section-head"><div><h2 class="h-xl">{L.news_more}</h2></div>
           <a class="link-arrow" href={lp(lang, '/news/')}>{L.all_news} <Icon name="arrow" class="arrow" /></a></div>

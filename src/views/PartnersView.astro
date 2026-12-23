@@ -46,7 +46,7 @@ const tabs = [
 ];
 ---
 <Base lang={lang} title={t(P.seo.title, lang)} description={t(P.seo.description, lang)} path="/partners/" image={HERO} audience="orgs">
-  <section class="page-hero" data-audience="orgs">
+  <section data-section="hero" class="page-hero" data-audience="orgs">
     <HeroBg src={HERO} />
     <div class="container">
       <Breadcrumb lang={lang} items={[{ label: L.home, href: '/' }, { label: L.nav_orgs }]} />
@@ -175,7 +175,7 @@ const tabs = [
   </section>
 
   {P.list.length > 0 && (
-    <section class="section section--tight">
+    <section data-section="logos" class="section section--tight">
       <div class="container">
         <h2 class="h-xl" id="partners-logos-h">{ar ? 'شركاء وداعمين' : 'Partners & funders'}</h2>
         <div class="logo-wall logo-wall--tiles mt-2 m-rail m-rail--narrow">{P.list.map((p) => <div class="logo-tile reveal"><PartnerLogo partner={p} size="md" lang={lang} /><small set:html={bidiHtml(t(p.role, lang), lang)} /></div>)}</div>

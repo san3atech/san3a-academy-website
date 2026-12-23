@@ -84,7 +84,7 @@ const hpLast = hpWords.pop();
 const HERO_SIZES = '(max-width: 900px) 100vw, (max-width: 1100px) and (orientation: portrait) 100vw, 525px';
 ---
 <Base lang={lang} title={t(H.seo.title, lang)} description={t(H.seo.description, lang)} path="/" image={H.hero.image}>
-  <section class="hero hero--anim" data-hero>
+  <section data-section="hero" class="hero hero--anim" data-hero>
     <div class="container hero-grid">
       <div class="hero-copy">
         <h1 class="display hero-title">
@@ -165,7 +165,7 @@ const HERO_SIZES = '(max-width: 900px) 100vw, (max-width: 1100px) and (orientati
 
   {/* Who we are, briefly: the academy's five pillars, each with what it means (feedback, 2026-12: they lived only on
       the Impact page). Five even columns on desktop; phones swipe through them. */}
-  <section class="pillars-home" aria-labelledby="pl-h">
+  <section data-section="pillars" class="pillars-home" aria-labelledby="pl-h">
     <div class="container">
       <div class="pl-head">
         <h2 class="eyebrow" id="pl-h"><span class="diamond"></span>{ar ? 'اللي بنؤمن بيه' : 'What we stand for'}</h2>
@@ -226,7 +226,7 @@ const HERO_SIZES = '(max-width: 900px) 100vw, (max-width: 1100px) and (orientati
     </section>
   )}
 
-  <section class="section">
+  <section data-section="programs" class="section">
     <div class="container">
       <div class="section-head">
         <div>
@@ -243,7 +243,7 @@ const HERO_SIZES = '(max-width: 900px) 100vw, (max-width: 1100px) and (orientati
   </section>
 
   {TE && (
-    <section class="section hwt" aria-labelledby="hwt-h">
+    <section data-section="how_we_teach" class="section hwt" aria-labelledby="hwt-h">
       <div class="container">
         <div class="section-head"><div>
           <span class="eyebrow"><span class="diamond"></span>{t(TE.eyebrow, lang)}</span>
@@ -322,7 +322,7 @@ const HERO_SIZES = '(max-width: 900px) 100vw, (max-width: 1100px) and (orientati
     </section>
   )}
 
-  <section class="section section--alt home-stories">
+  <section data-section="stories" class="section section--alt home-stories">
     <div class="container">
       <div class="section-head"><div>
         <span class="eyebrow"><span class="diamond"></span>{t(H.proof.eyebrow, lang)}</span>
@@ -367,7 +367,7 @@ const HERO_SIZES = '(max-width: 900px) 100vw, (max-width: 1100px) and (orientati
   </section>
 
   {/* Next step: learners and parents on one side, schools and organisations on the other */}
-  <section class="section section--tight">
+  <section data-section="cta_band" class="section section--tight">
     <div class="container">
       <div class="cta-split">
         <div class="cta-learn">
@@ -388,7 +388,7 @@ const HERO_SIZES = '(max-width: 900px) 100vw, (max-width: 1100px) and (orientati
   </section>
 
   {(latestPosts.length > 0 || latestNews.length > 0) && (
-    <section class="section section--alt">
+    <section data-section="news" class="section section--alt">
       <div class="container">
         <div class="section-head">
           <div><span class="eyebrow"><span class="diamond"></span>{t(H.latest.eyebrow, lang)}</span><h2 class="h-xl">{t(H.latest.title, lang)}</h2></div>

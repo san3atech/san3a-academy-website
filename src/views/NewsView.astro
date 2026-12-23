@@ -18,14 +18,14 @@ const rest = news.filter((n) => !pinned.includes(n) && !upcoming.includes(n)).so
 const items = [...pinned, ...upcoming, ...rest];
 ---
 <Base lang={lang} title={L.news_seo_title} description={L.news_desc_meta} path="/news/">
-  <section class="section" style="padding-bottom:24px">
+  <section data-section="hero" class="section" style="padding-bottom:24px">
     <div class="container">
       <Breadcrumb lang={lang} light items={[{ label: L.home, href: '/' }, { label: L.nav_news }]} />
       <h1 class="display">{L.nav_news}</h1>
       <p class="lead">{L.news_lead}</p>
     </div>
   </section>
-  <section class="section section--alt">
+  <section data-section="news" class="section section--alt">
     <div class="container">
       {items.length === 0 && <p class="empty">{lang === 'ar' ? 'الأخبار قريبًا.' : 'News coming soon.'}</p>}
       <h2 class="sr-only">{lang === 'ar' ? 'آخر الأخبار' : 'Latest news'}</h2>

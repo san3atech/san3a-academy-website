@@ -47,7 +47,7 @@ const itemList = {
 };
 ---
 <Base lang={lang} title={L.catalog_seo_title} description={L.catalog_seo_desc} path="/programs/" image={HERO} schema={itemList}>
-  <section class="page-hero page-hero--compact">
+  <section data-section="hero" class="page-hero page-hero--compact">
     <HeroBg src={HERO} />
     <div class="container">
       <Breadcrumb lang={lang} items={[{ label: L.home, href: '/' }, { label: L.nav_programs }]} />
@@ -103,7 +103,7 @@ const itemList = {
     </div>
   </section>
 
-  <section class="section">
+  <section data-section="organisations" class="section">
     <div class="container">
       <CtaBand title={L.catalog_cta_title} text={L.catalog_cta_text}>
         <a class="btn btn-white btn-lg" href={lp(lang, '/partners/')}>{L.nav_partners} <Icon name="arrow" class="arrow" /></a>

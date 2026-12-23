@@ -26,7 +26,7 @@ const generalMail = `mailto:${site.email}?subject=${encodeURIComponent(ar ? 'س�
 const schema = { '@context': 'https://schema.org', '@type': 'ContactPage', name: title, url: S.page(lang, '/contact/'), inLanguage: ar ? 'ar' : 'en', about: S.orgRef };
 ---
 <Base lang={lang} title={title} description={ar ? `تواصل مع صنعة أكاديمي: ابعتلنا على ${site.email}، أو زورنا في مقر صنعة في المعادي بالقاهرة، أو قدّم في برنامج.` : `Contact San3a Academy: email ${site.email}, visit San3a Tech HQ in Maadi, Cairo, or apply to a program.`} path="/contact/" schema={schema}>
-  <section class="page-hero">
+  <section data-section="hero" class="page-hero">
     <div class="container">
       <Breadcrumb lang={lang} items={[{ label: L.home, href: '/' }, { label: L.contact_us }]} />
       <span class="eyebrow">{L.contact_us}</span>
@@ -38,7 +38,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'ContactPage', name:
     <div class="stripe-edge" aria-hidden="true"></div>
   </section>
 
-  <section class="section">
+  <section data-section="contact" class="section">
     <div class="container ct-channels">
       {site.whatsapp && (
         <div class="card card-pad ct-card ct-card--wa">
@@ -46,7 +46,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'ContactPage', name:
           <h2 class="h-sm mt-2">WhatsApp</h2>
           <p class="ct-sub">{ar ? 'أسرع طريقة لأسئلتك عن البرامج والمواعيد والأسعار.' : 'The quickest way to ask about programs, dates and fees.'}</p>
           <p class="ct-wa-num"><span class="ltr" dir="ltr">{site.whatsappDisplay}</span>{site.whatsappHours && <small>{site.whatsappHours[lang]}</small>}</p>
-          <a class="btn btn-wa btn-lg ct-act" href={waHref(lang)} target="_blank" rel="noopener" data-track="contact_whatsapp"><Icon name="whatsapp" />{ar ? 'كلّمنا على واتساب' : 'Chat on WhatsApp'}<span class="sr-only"> ({L.new_tab})</span></a>
+          <a class="btn btn-wa btn-lg ct-act" href={waHref(lang)} target="_blank" rel="noopener"><Icon name="whatsapp" />{ar ? 'كلّمنا على واتساب' : 'Chat on WhatsApp'}<span class="sr-only"> ({L.new_tab})</span></a>
         </div>
       )}
       <div class="card card-pad ct-card">
@@ -54,10 +54,10 @@ const schema = { '@context': 'https://schema.org', '@type': 'ContactPage', name:
         <h2 class="h-sm mt-2">{L.email_us}</h2>
         <p class="ct-sub">{ar ? 'للأسئلة العامة والصحافة والإعلام.' : 'For general questions, press and media.'}</p>
         <div class="ct-mail">
-          <a class="ltr" href={generalMail} data-track="contact_email">{site.email}</a>
+          <a class="ltr" href={generalMail}>{site.email}</a>
           <CopyText text={site.email} lang={lang} track="contact_copy_email" />
         </div>
-        <a class="btn btn-dark btn-lg ct-act" href={generalMail} data-track="contact_email_button"><Icon name="mail" />{ar ? 'ابعتلنا إيميل' : 'Send us an email'}</a>
+        <a class="btn btn-dark btn-lg ct-act" href={generalMail}><Icon name="mail" />{ar ? 'ابعتلنا إيميل' : 'Send us an email'}</a>
       </div>
       <div class="card card-pad ct-card">
         <Icon name="pin" diamond style="width:48px;height:48px" />
@@ -75,7 +75,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'ContactPage', name:
     </div>
   </section>
 
-  <section class="section section--alt">
+  <section data-section="start_here" class="section section--alt">
     <div class="container">
       <h2 class="h-xl">{ar ? 'عايز تقدّم؟ ابدأ من هنا' : 'Want to apply? Start here'}</h2>
       <div class="ct-routes mt-3">

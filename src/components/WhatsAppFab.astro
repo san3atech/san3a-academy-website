@@ -53,11 +53,11 @@ const topics = progTitle
       <form class="wa-compose" data-wa-form data-sent-note={ar ? 'بنفتحلك واتساب برسالتك. ماتفتحش؟' : 'Opening WhatsApp with your message. Didn’t open?'} data-sent-link={ar ? 'افتح واتساب' : 'Open WhatsApp'} data-from={ar ? 'من صفحة' : 'From the page'}>
         <label class="sr-only" for="wa-text">{ar ? 'رسالتك' : 'Your message'}</label>
         <textarea id="wa-text" rows="1" maxlength="1000" dir="auto" placeholder={ar ? 'اكتب سؤالك…' : 'Type your question…'}></textarea>
-        <button type="submit" class="wa-send" data-track="whatsapp_chat_send" aria-label={ar ? 'ابعت على واتساب' : 'Send on WhatsApp'}><Icon name="arrow" class="wa-send-ico" /></button>
+        <button type="submit" class="wa-send" aria-label={ar ? 'ابعت على واتساب' : 'Send on WhatsApp'}><Icon name="arrow" class="wa-send-ico" /></button>
       </form>
       <p class="wa-foot"><Icon name="whatsapp" />{ar ? 'المحادثة بتكمّل على واتساب' : 'The chat continues on WhatsApp'}</p>
     </div>
-    <a class="wa-fab" href={href} target="_blank" rel="noopener" data-track="whatsapp_chat_open" draggable="false" aria-controls="wa-panel" aria-expanded="false"
+    <a class="wa-fab" href={href} target="_blank" rel="noopener" draggable="false" aria-controls="wa-panel" aria-expanded="false"
        aria-label={`${label}${hours ? ` (${hours})` : ''}`}>
       <Icon name="whatsapp" class="wa-fab-ico" />
       <span class="wa-fab-tip" aria-hidden="true"><b>{label}</b>{hours && <small>{hours}</small>}</span>

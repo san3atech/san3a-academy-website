@@ -43,7 +43,7 @@ const blogSchema = { '@context': 'https://schema.org', '@type': 'Blog', '@id': S
 ---
 <Base lang={lang} title={L.blog_seo_title} description={L.blog_lead} path="/blog/" image={featured ? featured.cover : undefined} schema={blogSchema}>
   <div data-blog class="bl">
-    <section class="bl-top">
+    <section data-section="topics" class="bl-top">
       <div class="container">
         <Breadcrumb lang={lang} light items={[{ label: L.home, href: '/' }, { label: L.nav_blog }]} />
         <div class="bl-bar">
@@ -65,7 +65,7 @@ const blogSchema = { '@context': 'https://schema.org', '@type': 'Blog', '@id': S
     </section>
 
     {featuredSet.length > 0 && (
-      <section class="bl-sec" data-blog-featured aria-labelledby="bl-feat">
+      <section data-section="featured" class="bl-sec" data-blog-featured aria-labelledby="bl-feat">
         <div class="container">
           <h2 class="bl-label" id="bl-feat">{T.featured}</h2>
           <div class="bl-feat">
@@ -85,7 +85,7 @@ const blogSchema = { '@context': 'https://schema.org', '@type': 'Blog', '@id': S
       </section>
     )}
     {jLatest.length > 0 && (
-      <section class="bl-sec bl-jr" data-blog-journals aria-labelledby="bl-jr-h">
+      <section data-section="journals" class="bl-sec bl-jr" data-blog-journals aria-labelledby="bl-jr-h">
         <div class="container">
           <div class="bl-jr-head">
             <div>
@@ -110,7 +110,7 @@ const blogSchema = { '@context': 'https://schema.org', '@type': 'Blog', '@id': S
     {/* a topic link (?topic=…) hides the featured row (and the journals row) before first paint; site.js does the rest */}
     <script is:inline>if (/[?&]topic=[^&]/.test(location.search)) { document.querySelectorAll('[data-blog-featured], [data-blog-journals]').forEach(function (f) { f.hidden = true; }); }</script>
 
-    <section class="bl-sec bl-sec--recent" aria-labelledby="bl-recent">
+    <section data-section="recent" class="bl-sec bl-sec--recent" aria-labelledby="bl-recent">
       <div class="container bl-layout">
         <div>
           <h2 class="bl-label" id="bl-recent">{T.recent}</h2>

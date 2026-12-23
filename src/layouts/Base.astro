@@ -9,6 +9,7 @@ import { s } from '../i18n/ui.js';
 import { seo, pageTitle, ldjson, BRAND } from '../lib/seo.js';
 import { ogImage as ogImageFor, articleDates } from '../lib/og.js';
 import { fontCss, fontPreloads } from '../lib/fonts.js';
+import { tracked, leadForms } from '../lib/analytics.js';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 // The scripts in public/js keep fixed URLs, which GitHub Pages lets browsers cache for 10 minutes; a
@@ -32,11 +33,13 @@ interface Props {
   modified?: string;       // article pages: YYYY-MM-DD (article:modified_time)
   delivery?: boolean;      // program pages with an In person / Online toggle: ?mode=online opens the online view
   fontLatin?: boolean;     // Arabic pages with Latin words in the first screen: preload Alexandria's Latin subset too
-  analytics?: boolean;     // false: no Google Analytics (or Meta Pixel) on this page, e.g. programs for children (see /privacy/)
+  analytics?: boolean;     // false: no Google Analytics, Meta Pixel or site events on this page (pages for children are listed in src/lib/analytics.js)
   theme?: 'kids';          // 'kids': playful fonts in the page content (header and footer keep the site's fonts), e.g. Learning Studios
 }
 const { lang, title, description, path, image, audience, noindex = false, type = 'website', schema, altPath, program, imageAlt, published, modified, delivery = false, fontLatin = false, analytics = true, theme } = Astro.props;
 const L = s(lang);
+// pages for children, and the Girls Make pages about them, load no analytics and send no events (src/lib/analytics.js)
+const tracking = analytics && tracked(path);
 // the online courses' registration form (Tally, owner 13 Dec 2026), opened as a popup by site.js; the link opens it in a new tab without JS
 const onlineForm = site.tally.online;
 const S = seo(Astro.site);
@@ -101,7 +104,7 @@ const liveConfig = {
 };
 ---
 <!doctype html>
-<html lang={lang} dir={dir(lang)} class="no-js">
+<html lang={lang} dir={dir(lang)} class="no-js" data-no-analytics={tracking ? undefined : ''}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -143,11 +146,11 @@ const liveConfig = {
     {delivery && <script is:inline>if (/[?&]mode=online(&|$)/.test(location.search)) document.documentElement.setAttribute('data-delivery', 'online');</script>}
     <script is:inline define:vars={{ liveConfig }}>window.SAN3A_LIVE = liveConfig;</script>
     <script type="application/ld+json" set:html={ldjson(graph)} />
-    {analytics && site.ga4Id && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4Id}`}></script>}
-    {analytics && site.ga4Id && <script is:inline define:vars={{ id: site.ga4Id }}>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config',id);</script>}
-    {analytics && site.metaPixelId && <script is:inline define:vars={{ px: site.metaPixelId }}>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',px);fbq('track','PageView');</script>}
+    {tracking && site.ga4Id && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4Id}`}></script>}
+    {tracking && site.ga4Id && <script is:inline define:vars={{ id: site.ga4Id }}>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config',id);</script>}
+    {tracking && site.metaPixelId && <script is:inline define:vars={{ px: site.metaPixelId }}>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',px);fbq('track','PageView');</script>}
   </head>
-  <body data-audience={audience} data-program={program}>
+  <body data-audience={audience} data-program={program} data-lead-forms={tracking ? leadForms : undefined}>
     <a class="skip-link" href="#main">{L.skip}</a>
     {/* announcement: online courses are open (owner, 13 Dec 2026); "Register now" opens the online registration form as a popup */}
     {onlineForm && (

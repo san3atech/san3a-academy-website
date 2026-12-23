@@ -1,7 +1,8 @@
 /* Maker Journal pages (src/views/JournalView.astro): the reading bar under the header, the chapter rail (a chapter
    menu on phones) that follows the reader, each chapter's timeline filling as it is read, the hero's cover and
-   numbers, code boxes (Copy, Show all), the photo viewer and YouTube in place. Without this script the page is
-   complete and still; with reduced motion nothing leans or counts, and the bar and chapters still follow along. */
+   numbers, code boxes (Copy, Show all), the photo viewer and YouTube in place, and video_play for analytics. Without
+   this script the page is complete and still; with reduced motion nothing leans or counts, and the bar and chapters
+   still follow along. */
 (function () {
   'use strict';
   var d = document, w = window;
@@ -266,6 +267,13 @@
     });
   }
 
+  // ---- analytics: a video played here, or opened in a new tab (Google Drive, the hero's demo): video_play with the
+  // video's id. site.js sends it, with the page's usual rules (nothing on pages without analytics). ----
+  var played = function (id) {
+    if (id && typeof CustomEvent === 'function') d.dispatchEvent(new CustomEvent('san3a:track', { detail: { name: 'video_play', params: { video_id: id } } }));
+  };
+  each('a[data-video-id]', function (a) { a.addEventListener('click', function () { played(a.getAttribute('data-video-id')); }); });
+
   // ---- YouTube plays in place (youtube-nocookie) after a click; without JavaScript the link opens YouTube ----
   each('a[data-yt]', function (a) {
     // with JavaScript the link plays the video here, so it is a button and doesn't announce a new tab
@@ -275,6 +283,7 @@
     a.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); a.click(); } });
     a.addEventListener('click', function (e) {
       e.preventDefault();
+      played(a.getAttribute('data-yt'));
       var f = d.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-yt') + '?autoplay=1&rel=0';
       f.title = a.getAttribute('data-yt-title');
