@@ -1,36 +1,42 @@
 # San3a Academy website · صنعة أكاديمي
 
-> **Live at https://san3aacademy.com** (GitHub Pages; the custom domain is set in Settings → Pages). Changes to
-> `main` are published by the *Build & deploy (GitHub Pages)* workflow; if a change doesn't show within a few
-> minutes, run it from Actions → *Build & deploy (GitHub Pages)* → *Run workflow*. A copy is also built on
-> Cloudflare Workers at san3a-academy-website.san3atech.workers.dev (see `wrangler.jsonc`); its canonical links
-> point to san3aacademy.com. The domain and its DNS are at GoDaddy: the apex has GitHub Pages' four `A` records
-> (185.199.108–111.153) and `www` is a `CNAME` to `san3atech.github.io`.
+> **Live at https://san3aacademy.com**, served by the Cloudflare Worker `san3a-academy-website` through the route
+> `san3aacademy.com/*` (set in the Cloudflare dashboard; see `wrangler.jsonc`). A push to `main` publishes it:
+> Workers Builds builds the site and deploys it in about 2 to 3 minutes. The *Build & deploy (GitHub Pages)*
+> workflow still runs on the same pushes and keeps a backup copy on GitHub Pages (custom domain set in
+> Settings → Pages); keep it on. The DNS is in San3a Tech's Cloudflare account (nameservers
+> `arvind.ns.cloudflare.com` and `olga.ns.cloudflare.com`); GoDaddy only keeps the domain's registration and
+> renewal. GitHub Pages' four `A` records (185.199.108–111.153) and the `www` `CNAME` stay in Cloudflare on
+> purpose, proxied, for the backup. A Redirect Rule sends `www` to the main domain with a 301, *Always Use
+> HTTPS* is on and the SSL mode is *Full* (see [§9](#9-domain-and-dns-san3aacademycom)).
 
 The public website of **San3a Academy**: a multi-page, bilingual (English default, Arabic under `/ar/`) site in the direction of Udacity (program catalog, rich program pages, audience "schools", partners/enterprise, blog), built on the **San3a Academy Brand Manual v1.2**.
 
-It is built and hosted **in the cloud**. Every push to `main` triggers GitHub Actions, which builds the site and publishes it to GitHub Pages. Nothing has to be built on anyone's computer.
+It is built and hosted **in the cloud**. Every push to `main` is built twice: Cloudflare Workers Builds deploys the live site, and GitHub Actions publishes the backup on GitHub Pages and runs the link and SEO checks. Nothing has to be built on anyone's computer.
 
 | | |
 |---|---|
 | Stack | [Astro 5](https://astro.build) static site · plain CSS design tokens · no client framework |
-| Hosting | GitHub Pages via `.github/workflows/deploy.yml` (on push + hourly) |
+| Hosting | Cloudflare Workers: Worker `san3a-academy-website` on the route `san3aacademy.com/*`, deployed by Workers Builds on every push to `main` · backup on GitHub Pages via `.github/workflows/deploy.yml` (on push + hourly) |
 | Editing | [Pages CMS](https://pagescms.org) (`.pages.yml`) or the GitHub web editor |
 | Applications | Tally forms, embedded on every program page (UTM & `fbclid` forwarded automatically) |
 | Live stats | Google Apps Script "Live API" (aggregate counts only) + hourly snapshot (`public/live/snapshot.json`) |
 
 ---
 
-## 1. One-time setup (≈ 5 minutes)
+## 1. Hosting and publishing
 
-1. **Make the repository public:** Settings → General → Danger Zone → *Change visibility*. GitHub Pages on the free plan needs this.
-2. **Turn on Pages:** Settings → Pages → *Build and deployment* → Source: **GitHub Actions**.
-3. Re-run the workflow: Actions → *Build & deploy (GitHub Pages)* → *Run workflow*.
-   The site goes live at `https://meligyy.github.io/san3a-academy-website/`.
-4. **Custom domain** (when ready): follow the runbook in [§9 Domain cutover](#9-domain-cutover-san3aacademycom). Setting the domain does not rebuild the site, so the workflow must be run by hand right after it.
+The live site is the Cloudflare Worker `san3a-academy-website`, in San3a Tech's Cloudflare account:
 
-If a build fails, the workflow writes its log to the **`ci-logs`** branch (`build.log`).
-After the build, CI runs `npm run check:links` and `npm run check:seo`. A broken internal link, a page missing from `sitemap.xml`, a canonical or hreflang that doesn't point at the page itself, or JSON-LD that doesn't parse stops the deploy, and the live site stays as it was. Long titles and descriptions only print warnings.
+1. **Workers Builds** is connected to this repository's `main` branch. On every push it runs the build command set in the dashboard (Worker → Settings → Build), then `npx wrangler deploy` publishes `./dist` (see `wrangler.jsonc`). Its build variable `SITE_ORIGIN` is `https://san3aacademy.com`. A deploy takes about 2 to 3 minutes; its log is under the Worker's *Deployments* in the dashboard.
+2. The Worker serves `san3aacademy.com/*` through a route set in the dashboard, not in `wrangler.jsonc`. It also answers at `san3a-academy-website.san3atech.workers.dev`, whose canonical links point to the live domain.
+
+The backup is GitHub Pages:
+
+3. The repository is public (GitHub Pages on the free plan needs this), Settings → Pages → Source is **GitHub Actions**, and the custom domain is `san3aacademy.com`. Keep the *Build & deploy (GitHub Pages)* workflow on: it publishes the same branch on every push and every hour, and Actions → *Build & deploy (GitHub Pages)* → *Run workflow* runs it by hand.
+
+If the GitHub build fails, the workflow writes its log to the **`ci-logs`** branch (`build.log`).
+After the build, the GitHub workflow runs `npm run check:links` and `npm run check:seo`. A broken internal link, a page missing from `sitemap.xml`, a canonical or hreflang that doesn't point at the page itself, or JSON-LD that doesn't parse stops the GitHub Pages deploy. Workers Builds runs separately and only runs its own build command, so run both checks before you push. Long titles and descriptions only print warnings.
 
 ## 2. Editing content (no code)
 
@@ -119,32 +125,27 @@ apps-script/                  Live API (Google Apps Script) + setup guide
 - **Sitemap dates:** `sitemap.xml` dates each page from its content (`date`/`updated` on posts, `publishedAt`/`updatedAt` on news, an optional `"updated": "YYYY-MM-DD"` on a program or case file), otherwise from the last commit to its content file. Hubs take the newest date of what they list.
 - **Feeds:** `/blog/rss.xml` and `/ar/blog/rss.xml` (posts and news).
 
-## 9. Domain cutover (san3aacademy.com)
+## 9. Domain and DNS (san3aacademy.com)
 
-`san3aacademy.com` still serves the previous site. Its four URLs (`/`, `/edumakers-diploma`, `/get-in-touch`, `/learning-experiences`) are mapped to the new pages in `astro.config.mjs` → `redirects`, so old links, bios and QR codes keep working.
+Since 23 December 2026 the domain runs on Cloudflare:
 
-**Before**
-1. Check the old site's analytics (or ask whoever runs it) for any other URL that still gets visits, and add it to `redirects`.
-2. In Google Search Console, add a **Domain** property for `san3aacademy.com` (DNS TXT record).
+- **Registration:** GoDaddy keeps only the registration and renewal. The nameservers are Cloudflare's (`arvind.ns.cloudflare.com`, `olga.ns.cloudflare.com`), and every DNS record is in San3a Tech's Cloudflare account.
+- **Live site:** the Worker route `san3aacademy.com/*` sends every request to the Worker `san3a-academy-website` ([§1](#1-hosting-and-publishing)).
+- **Backup:** GitHub Pages' four apex `A` records (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) and `www` as a `CNAME` to `san3atech.github.io` stay in Cloudflare on purpose, proxied (orange cloud), and GitHub Pages keeps `san3aacademy.com` as its custom domain. Don't remove these records or the custom domain without agreeing it first.
+- **Redirects and HTTPS:** a Redirect Rule sends `www.san3aacademy.com` to `https://san3aacademy.com` with a 301, keeping the path and query. *Always Use HTTPS* is on and the SSL mode is *Full*.
 
-**Cutover (do steps 3–5 together)**
+The old site's four URLs (`/`, `/edumakers-diploma`, `/get-in-touch`, `/learning-experiences`) are mapped to the new pages in `astro.config.mjs` → `redirects`, so old links, bios and QR codes keep working. They are HTML redirects written at build time, so they work on both hosts. Real 301s, if ever needed, can now be Cloudflare Redirect Rules.
 
-3. At the DNS provider: apex `A` records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (optionally `AAAA` `2606:50c0:8000::153` … `8003::153`), and `www` as a `CNAME` to `meligyy.github.io`. Remove the old site's records. If the DNS is on Cloudflare, set these records to *DNS only* (grey cloud) so GitHub can issue the certificate.
-4. GitHub → Settings → Pages → Custom domain: `san3aacademy.com` → Save. When the DNS check passes, tick **Enforce HTTPS**.
-5. **Immediately** run Actions → *Build & deploy (GitHub Pages)* → *Run workflow*. Until this run finishes, the live files still have `/san3a-academy-website/` in every link and canonicals on `meligyy.github.io`. The run picks up the new origin and base path from GitHub automatically (`SITE_ORIGIN`, `BASE_PATH`); a CI build without them fails on purpose.
+**Checks after a hosting or DNS change**
 
-**Check (after the run)**
+1. `https://san3aacademy.com/`, `/ar/` and `/programs/maker-diploma/` load with styles and fonts. In the page source, `canonical`, `hreflang`, `og:url`, `og:image` and the JSON-LD `@id`s all start with `https://san3aacademy.com/`. Quick test: `curl -s https://san3aacademy.com/ | grep -c meligyy` prints `0`.
+2. `https://san3aacademy.com/robots.txt` names `https://san3aacademy.com/sitemap.xml`, and the sitemap's URLs use the domain.
+3. `https://www.san3aacademy.com/` and `http://san3aacademy.com/` redirect to `https://san3aacademy.com/`; `https://meligyy.github.io/san3a-academy-website/programs/maker-diploma/` ends on `https://san3aacademy.com/programs/maker-diploma/`; `/edumakers-diploma`, `/get-in-touch` and `/learning-experiences` (with and without the trailing slash) end on the EduMakers, Contact and Programs pages.
+4. Google Search Console: the **Domain** property for `san3aacademy.com` has `https://san3aacademy.com/sitemap.xml` submitted.
 
-6. `https://san3aacademy.com/`, `/ar/` and `/programs/maker-diploma/` load with styles and fonts. In the page source, `canonical`, `hreflang`, `og:url`, `og:image` and the JSON-LD `@id`s all start with `https://san3aacademy.com/`. Quick test: `curl -s https://san3aacademy.com/ | grep -c meligyy` prints `0`.
-7. `https://san3aacademy.com/robots.txt` names `https://san3aacademy.com/sitemap.xml`, and the sitemap's URLs use the new domain.
-8. Old addresses: `https://www.san3aacademy.com/` and `http://san3aacademy.com/` redirect to `https://san3aacademy.com/`; `https://meligyy.github.io/san3a-academy-website/programs/maker-diploma/` redirects to `https://san3aacademy.com/programs/maker-diploma/`; `/edumakers-diploma`, `/get-in-touch` and `/learning-experiences` (with and without the trailing slash) end on the EduMakers, Contact and Programs pages.
-9. Search Console: submit `https://san3aacademy.com/sitemap.xml`, inspect the home page, and run the Rich Results Test on the home page, one program, one blog post and one case study.
-10. Update the website link on the Google Business Profile, Facebook, Instagram, LinkedIn and Linktree.
-11. Afterwards, in `astro.config.mjs` change the local fallback origin to `https://san3aacademy.com`.
+**If the Worker breaks:** remove the route `san3aacademy.com/*` in the Cloudflare dashboard (Worker → Settings → Domains & Routes). Cloudflare then sends requests through the proxied records to the GitHub Pages backup. Add the route back once the Worker deploys again.
 
-**Rollback:** remove the custom domain in Settings → Pages and run the workflow again; the site is back at `meligyy.github.io/san3a-academy-website/`.
-
-The redirects for old URLs are HTML redirects (GitHub Pages can't send server redirects). If real 301s are ever needed, put Cloudflare in front of GitHub Pages and use its Redirect Rules.
+Still to do: in `astro.config.mjs`, change the local fallback origin to `https://san3aacademy.com` (CI builds set `SITE_ORIGIN`, so this only affects local builds).
 
 ## 9b. Accounts and sign-in (/login/)
 

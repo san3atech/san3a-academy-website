@@ -1,9 +1,10 @@
-// The live site is https://san3aacademy.com: GitHub Pages publishes it from this repository's main
-// branch (.github/workflows/deploy.yml). This file is for the Cloudflare Workers copy at
-// san3a-academy-website.san3atech.workers.dev, built from the same branch: Workers Builds runs the build
-// command set in the Cloudflare dashboard (Worker san3a-academy-website, Settings, Build), then
-// `npx wrangler deploy` publishes ./dist. The name must match the Worker. Its SITE_ORIGIN build variable is
-// https://san3aacademy.com, so the copy's canonical links, hreflang and sitemap point to the live domain.
+// The live site https://san3aacademy.com is this Worker, san3a-academy-website. Cloudflare sends it every
+// request through the route san3aacademy.com/*, which is set in the Cloudflare dashboard, not in this file.
+// Workers Builds deploys it on every push to main: it runs the build command set in the dashboard (Worker
+// san3a-academy-website, Settings, Build), then `npx wrangler deploy` publishes ./dist. The name must match the
+// Worker. Its SITE_ORIGIN build variable is https://san3aacademy.com, so canonical links, hreflang and the
+// sitemap use the live domain. The Worker also answers at san3a-academy-website.san3atech.workers.dev.
+// GitHub Pages (.github/workflows/deploy.yml) publishes the same branch as a backup.
 {
   "name": "san3a-academy-website",
   "compatibility_date": "2026-12-01",
