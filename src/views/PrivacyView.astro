@@ -106,7 +106,7 @@ const sections: Sec[] = (ar ? [
     </ul>
     ${accountsSoon ? '<p>الحسابات غير متاحة بعد. وصفحة تسجيل الدخول تتحقق مما تكتبه داخل متصفحك فقط، فلا ترسله إلى أي جهة ولا تحتفظ به.</p>' : ''}` },
   { id: 'forms', h: 'نماذجنا (Tally)', html: `
-    <p>تعمل نماذج التقديم والاستفسار وقوائم الانتظار والنشرة البريدية على Tally، وهي خدمة نماذج إلكترونية تقدّمها شركة ${ltr('Tally BV')} في بلجيكا. عندما تملأ نموذجًا على موقعنا، تصل إجاباتك إلى Tally التي تحفظها لنا داخل الاتحاد الأوروبي، وتتعامل معها نيابةً عنا.</p>
+    <p>تعمل نماذج التقديم والاستفسار وقوائم الانتظار والنشرة البريدية على Tally، وهي خدمة نماذج إلكترونية تقدّمها شركة ${ltr('Tally BV')} في بلجيكا. عندما تملأ نموذجًا على موقعنا، تصل إجاباتك إلى Tally التي تحفظها لنا داخل الاتحاد الأوروبي، وتتعامل معها نيابةً عنا. ويُحمَّل كل نموذج من خوادم Tally عندما تقترب منه أثناء التصفح أو عندما تفتحه، وعندها تتلقى Tally عنوان IP الخاص بك وبيانات متصفحك، حتى إن لم تكتب شيئًا.</p>
     <p>ولكي نعرف من أين تأتي الطلبات، قد يتلقى النموذج أيضًا هذه التفاصيل من الصفحة التي كنت عليها:</p>
     <ul>
       <li>الصفحة التي كنت عليها (عنوانها داخل موقعنا)؛</li>
@@ -140,7 +140,7 @@ const sections: Sec[] = (ar ? [
       ${ga ? `<li>${c('_ga')} و${c(gaCookie)}: ملفا تعريف الارتباط الخاصان بـ Google Analytics، الموضحان أعلاه. ويبقيان لمدة أقصاها سنتان.</li>` : ''}
       ${wa ? `<li>${c('san3a-wa-dismissed')}: إذا أخفيت زر واتساب في موقعنا، نحفظ هذه الملاحظة في ذاكرة الجلسة بمتصفحك (session storage) حتى يبقى الزر مخفيًا. وتُحذف عند إغلاق علامة التبويب، ولا تغادر جهازك أبدًا.</li>` : ''}
     </ul>
-    <p>وقد تضع Tally ويوتيوب${wa ? ' وواتساب' : ''} ملفات تعريف ارتباط خاصة بها عندما تستخدم نموذجًا أو تشغّل فيديو${wa ? ' أو تفتح محادثة' : ''}. ويمكنك حظر ملفات تعريف الارتباط أو حذفها من إعدادات متصفحك في أي وقت.</p>` },
+    <p>وقد تضع Tally ويوتيوب${wa ? ' وواتساب' : ''} ملفات تعريف ارتباط خاصة بها عندما يُحمَّل نموذج أو تشغّل فيديو${wa ? ' أو تفتح محادثة' : ''}. ويمكنك حظر ملفات تعريف الارتباط أو حذفها من إعدادات متصفحك في أي وقت.</p>` },
   { id: 'how-we-use', h: 'لماذا نستخدم بياناتك', html: `
     <p>فيما يلي كل استخدام لبياناتك، وأساسه القانوني وفقًا لقانون حماية البيانات الشخصية الصادر بالقانون رقم ١٥١ لسنة ٢٠٢٠، والمدة التي نحتفظ فيها بالبيانات.</p>
     ${usesHtml}` },
@@ -210,7 +210,7 @@ const sections: Sec[] = (ar ? [
     </ul>
     ${accountsSoon ? '<p>Accounts are not open yet. The sign-in page checks what you type inside your browser only. It does not send it anywhere or keep it.</p>' : ''}` },
   { id: 'forms', h: 'Our forms (Tally)', html: `
-    <p>Our application, enquiry, waiting-list and newsletter forms run on Tally, an online form service from Tally BV in Belgium. When you fill in a form on our site, your answers go to Tally, which stores them for us in the European Union and handles them on our behalf.</p>
+    <p>Our application, enquiry, waiting-list and newsletter forms run on Tally, an online form service from Tally BV in Belgium. When you fill in a form on our site, your answers go to Tally, which stores them for us in the European Union and handles them on our behalf. Each form loads from Tally’s servers when you scroll near it or open it. At that point Tally receives your IP address and browser details, even if you don’t type anything.</p>
     <p>To help us see where applications come from, a form can also receive these details from the page you were on:</p>
     <ul>
       <li>which page you were on (its address on our site);</li>
@@ -244,7 +244,7 @@ const sections: Sec[] = (ar ? [
       ${ga ? `<li>${c('_ga')} and ${c(gaCookie)}: the Google Analytics cookies described above. They last up to 2 years.</li>` : ''}
       ${wa ? `<li>${c('san3a-wa-dismissed')}: if you hide our WhatsApp button, we save this note in your browser’s session storage so the button stays hidden. It is deleted when you close the tab, and it never leaves your device.</li>` : ''}
     </ul>
-    <p>Tally, YouTube${wa ? ' and WhatsApp' : ''} may set their own cookies when you use a form, play a video${wa ? ' or open a chat' : ''}. You can block or delete cookies in your browser settings at any time.</p>` },
+    <p>Tally, YouTube${wa ? ' and WhatsApp' : ''} may set their own cookies when a form loads, you play a video${wa ? ' or you open a chat' : ''}. You can block or delete cookies in your browser settings at any time.</p>` },
   { id: 'how-we-use', h: 'Why we use your data', html: `
     <p>Here is each way we use your data, its lawful basis under Egypt’s Personal Data Protection Law (Law 151 of 2020), and how long we keep the data.</p>
     ${usesHtml}` },
