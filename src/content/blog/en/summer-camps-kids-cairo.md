@@ -22,7 +22,7 @@ faq:
   - q: "Does my child need coding or electronics experience to join?"
     a: "No. San3a Academy's Learning Studios for Grades 1–6 need no experience. Studios start from zero, and each child learns the skills their own project needs."
   - q: "Are San3a Academy's studios available online?"
-    a: "No. Studios are not offered online. They take place in person at San3a HQ / Fab Lab Egypt in Maadi, Cairo, in small groups of up to six learners."
+    a: "No. Studios are not offered online. They take place in person at San3a HQ / Fab Lab Egypt in Maadi or at FamBam in New Cairo, in small groups of up to six learners."
 ---
 
 The exams are over, the summer stretches ahead, and your phone fills up with flyers: football academies, language courses, robotics weeks, art clubs, "STEM camps" of every shape. Choosing among **summer camps for kids in Cairo** can feel like a second exam season, this time for parents. Fees and formats vary, descriptions sound alike, and it's hard to tell from a poster what your child will actually do all day.
@@ -133,7 +133,7 @@ Meanwhile, here is how our **Learning Studios** work today, against the checklis
 - **Group size:** small groups of up to six, so every child gets attention and the space to create.
 - **Course or studio:** project-based studios, with facilitators beside the children as coaches, and tools from circuits, Makey Makey and micro:bit to Arduino, 3D printers and laser cutters.
 - **Safety:** children only use a machine after a safety orientation from our team, machines are never left unattended, protective equipment is used, and at least two authorised adults are always present with the children. We ask for your consent before using photos or videos of children.
-- **Where:** in person at San3a HQ / Fab Lab Egypt in Maadi, Cairo. Studios are not offered online.
+- **Where:** in person at San3a HQ / Fab Lab Egypt in Maadi, or at FamBam in New Cairo. Studios are not offered online.
 - **What your child brings home:** parents receive photos of their child's work during the studio, and every studio ends with a showcase where your child presents what they built and how it evolved.
 - **Booking:** a down payment reserves a seat. Places go first come, first served, and once a studio's six places are taken, families join a waitlist.
 

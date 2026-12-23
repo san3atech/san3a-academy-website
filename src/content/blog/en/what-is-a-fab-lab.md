@@ -19,7 +19,7 @@ faq:
   - q: "Where is Fab Lab Egypt?"
     a: "Fab Lab Egypt is at San3a HQ, Villa 35, 100 St., Maadi, Cairo. It has been an open makerspace and fabrication studio since 2012 and is part of the global Fab Lab network. San3a Academy, its sister brand, runs many of its in-person courses there."
   - q: "Can children visit Fab Lab Egypt?"
-    a: "From time to time San3a hosts free demo days and lab tours where children try hands-on stations and parents meet the team. Children in Grades 1–6 can also join the Learning Studios, which run in person in Maadi in small groups of up to six learners."
+    a: "From time to time San3a hosts free demo days and lab tours where children try hands-on stations and parents meet the team. Children in Grades 1–6 can also join the Learning Studios, which run in person in Maadi and New Cairo in small groups of up to six learners."
   - q: "How do I sign up for a course at Fab Lab Egypt?"
     a: "Fill in the short form on the program page, such as CAD & Digital Fabrication. An advisor calls you within 24 hours, then sends you the round dates, schedule, fees and payment options on WhatsApp."
 ---
@@ -112,7 +112,7 @@ If you want to go from an idea to a working smart device, the [Maker Diploma](..
 
 ### 3. Come with your family
 
-For children in Grades 1–6, the [Learning Studios](../../programs/learning-studios/) run in person in Maadi, in small groups of up to six learners, with coding, electronics and digital fabrication explored through projects. From time to time we also host free demo days and lab tours where children try hands-on stations and parents meet our team. Ask us about the next one when you get in touch.
+For children in Grades 1–6, the [Learning Studios](../../programs/learning-studios/) run in person in Maadi and New Cairo, in small groups of up to six learners, with coding, electronics and digital fabrication explored through projects. From time to time we also host free demo days and lab tours where children try hands-on stations and parents meet our team. Ask us about the next one when you get in touch.
 
 Wherever you start, bring an idea, even a small one like a phone stand or a box for your cables. A fab lab is at its best when you have something you want to make.
 

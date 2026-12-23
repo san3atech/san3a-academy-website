@@ -18,7 +18,7 @@ faq:
   - q: "Does my child need coding or electronics experience to join a Learning Studio?"
     a: "No. The Learning Studios need no prior experience. Children start from their own curiosity and learn the coding, electronics or fabrication skills their project needs."
   - q: "How big are the groups in San3a Academy's Learning Studios?"
-    a: "Each studio has a maximum of six learners, so every child gets real attention from the facilitator. Studios run in person in Maadi, Cairo."
+    a: "Each studio has a maximum of six learners, so every child gets real attention from the facilitator. Studios run in person in Maadi and New Cairo."
   - q: "How do I register my child?"
     a: "Fill in the short registration form on the Learning Studios page. The San3a team will then follow up with you on WhatsApp with dates, fees and details."
 ---
@@ -109,7 +109,7 @@ To match tools and activities to your child's age, read our [coding for kids gui
 
 San3a Academy's method combines three things: purposeful projects that solve real problems, maker technology and constructionist learning, which means learning by building something you care about. Our **Learning Studios** bring that approach to children in Grades 1–6:
 
-- **Project-based and in person** in Maadi, Cairo.
+- **Project-based and in person** in Maadi and New Cairo.
 - **Small groups,** with a maximum of six learners per studio, so every child gets real attention.
 - **Coding, electronics and digital fabrication,** explored through projects, for example in the "Inventing with Electronics" studio for ages 10–12.
 - **No experience needed.** Curiosity is the only prerequisite.

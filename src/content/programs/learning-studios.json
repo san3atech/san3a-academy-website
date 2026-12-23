@@ -26,12 +26,12 @@
     "imageAlt": "A girl uses a hot glue gun to assemble a cardboard model",
     "duration": "9 in-person sessions · 3–4 hours each",
     "level": "Grades 1–6 · two studios: Grades 1–3 and Grades 4–6",
-    "location": "San3a HQ / Fab Lab Egypt, Maadi, Cairo",
-    "schedule": "Weekends in Maadi · the day and time are confirmed when you register",
+    "location": "Fab Lab Egypt in Maadi, or FamBam in New Cairo",
+    "schedule": "Weekends in Maadi or New Cairo · the day and time are confirmed when you register",
     "priceNote": "Instalments are available. Your advisor sends the fees and payment options when you register.",
     "ctaLabel": "Book a place for your child",
     "overviewTitle": "Success is a child saying “I built something that works.”",
-    "overview": "<p>Most tech courses for kids work like a recipe: follow steps 1 to 10 and everyone goes home with the same project. A studio works the other way round. Each child picks a challenge that matters to them, learns what they need to solve it and builds their own working project — so every child takes a different path.</p><p>Our facilitators don’t stand at a board lecturing. They sit beside the children as coaches, asking good questions and learning alongside them. Each studio is a small group of up to six learners that meets in person at San3a HQ / Fab Lab Egypt in Maadi for nine sessions, with real tools for coding and making: circuits and sensors, micro:bit and Arduino, 3D printers and laser cutters.</p><p>There are two studios. In the Grades 1–3 studio, children take on rescue and safety missions with circuits, Makey Makey and Scratch, micro:bit, cardboard, crafts and 3D pens. In the Inventing with Electronics Studio for Grades 4–6 (ages 10–12), each child chooses a world to invent for — underwater, a disaster zone, a factory or a space station — and builds with Arduino, micro:bit, CAD, laser cutting and 3D printing — including beginner robotics: coding an Arduino to drive servo motors and read sensors. No experience is needed: our team recommends the right studio for your child’s grade and interests.</p>",
+    "overview": "<p>Most tech courses for kids work like a recipe: follow steps 1 to 10 and everyone goes home with the same project. A studio works the other way round. Each child picks a challenge that matters to them, learns what they need to solve it and builds their own working project — so every child takes a different path.</p><p>Our facilitators don’t stand at a board lecturing. They sit beside the children as coaches, asking good questions and learning alongside them. Each studio is a small group of up to six learners that meets in person for nine sessions, at San3a HQ / Fab Lab Egypt in Maadi or at our partner FamBam in New Cairo. Children use real tools for coding and making: circuits and sensors, micro:bit and Arduino, 3D printers and laser cutters.</p><p>There are two studios. In the Grades 1–3 studio, children take on rescue and safety missions with circuits, Makey Makey and Scratch, micro:bit, cardboard, crafts and 3D pens. In the Inventing with Electronics Studio for Grades 4–6 (ages 10–12), each child chooses a world to invent for — underwater, a disaster zone, a factory or a space station — and builds with Arduino, micro:bit, CAD, laser cutting and 3D printing — including beginner robotics: coding an Arduino to drive servo motors and read sensors. No experience is needed: our team recommends the right studio for your child’s grade and interests.</p>",
     "learn": [
       "Find a problem or idea worth working on — and turn it into a plan",
       "Build simple circuits with LEDs, buzzers, motors, switches and sensors",
@@ -67,7 +67,7 @@
       },
       {
         "n": "9",
-        "label": "in-person sessions of 3–4 hours in Maadi"
+        "label": "in-person sessions of 3–4 hours, in Maadi or New Cairo"
       },
       {
         "n": "6",
@@ -185,19 +185,19 @@
       "Grades 1–3: first projects with circuits, Makey Makey, Scratch, micro:bit, crafts and 3D pens",
       "Grades 4–6 (ages 10–12): the Inventing with Electronics Studio, with Arduino, micro:bit, CAD, laser cutting and 3D printing",
       "Kids whose heads are full of “How does this work?” and “What happens if we try this?”",
-      "Families who can bring their child to weekend sessions in person in Maadi"
+      "Families who can bring their child to weekend sessions in person in Maadi or New Cairo"
     ],
     "requirements": [
       "No experience needed — studios start from zero",
       "A child in Grade 1 to Grade 6",
-      "Attending the nine in-person sessions at our studio in Maadi, Cairo"
+      "Attending all nine in-person sessions, in Maadi or New Cairo"
     ],
     "fees": {
       "title": "Fees & booking",
       "body": "A down payment reserves your child’s seat. Places go first come, first served, and once a studio’s six places are taken, families join a waitlist.",
       "items": [
         "Small groups of up to 6 children per studio",
-        "9 in-person sessions of 3–4 hours at San3a HQ / Fab Lab Egypt in Maadi",
+        "9 in-person sessions of 3–4 hours, at Fab Lab Egypt in Maadi or FamBam in New Cairo",
         "Children build with the studio’s tools and machines — from circuits and micro:bit to 3D printers and laser cutters",
         "A final showcase where your child presents their project",
         "Installment plans have been available — ask our team on your call"
@@ -220,7 +220,7 @@
       },
       {
         "title": "Start making",
-        "body": "Your child joins a small group in Maadi for nine sessions, ending with a showcase of the project they built."
+        "body": "Your child joins a small group in Maadi or New Cairo for nine sessions, ending with a showcase of the project they built."
       }
     ],
     "faq": [
@@ -246,7 +246,7 @@
       },
       {
         "q": "Where do the studios take place?",
-        "a": "In person at San3a HQ / Fab Lab Egypt, Villa 35, 100 St., Maadi, Cairo — the makerspace where our learners use 3D printers, laser cutters and the electronics bench. Studios are not offered online."
+        "a": "In person, in Maadi or New Cairo. In Maadi, studios meet at San3a HQ / Fab Lab Egypt (Villa 35, 100 St.), the makerspace with our 3D printers, laser cutters and electronics bench. In New Cairo, they meet at our partner FamBam. You choose the place when you register. Studios are not offered online."
       },
       {
         "q": "What will my child build with?",
@@ -293,12 +293,12 @@
     "imageAlt": "طفلة تستخدم مسدس الغراء الساخن لتجميع نموذج من الكرتون",
     "duration": "٩ سيشنز حضوري، من ٣ لـ ٤ ساعات للسيشن",
     "level": "من أولى لستة ابتدائي · ستوديوهين: أولى لتالتة، ورابعة لستة",
-    "location": "مقر صنعة / فاب لاب إيچيبت، المعادي، القاهرة",
-    "schedule": "ويك إند في المعادي · اليوم والميعاد بيتأكدوا لما تسجّل",
+    "location": "فاب لاب إيچيبت في المعادي، أو FamBam في القاهرة الجديدة",
+    "schedule": "ويك إند في المعادي أو القاهرة الجديدة · اليوم والميعاد بيتأكدوا لما تسجّل",
     "priceNote": "فيه تقسيط، والمستشار بيبعتلك الرسوم وطرق الدفع لما تسجّل.",
     "ctaLabel": "احجز مكان لطفلك",
     "overviewTitle": "النجاح هو إن طفل يقول «أنا بنيت حاجة بتشتغل».",
-    "overview": "<p>أغلب كورسات التكنولوجيا للأطفال ماشية زي الوصفة: امشي على الخطوات من ١ لـ ١٠، وفي الآخر كل الأطفال يروّحوا بنفس المشروع بالظبط. الستوديو بيشتغل بالعكس: كل طفل بيختار تحدي يهمّه، ويتعلّم اللي محتاجه علشان يحلّه، ويبني مشروعه الخاص لحد ما يشتغل — فكل طفل بيمشي في طريق مختلف.</p><p>الميسّرين عندنا مش بيقفوا قدام السبورة يشرحوا. بيقعدوا جنب الأطفال كمدرّبين، يسألوهم الأسئلة الصح ويتعلموا معاهم. كل ستوديو مجموعة صغيرة لحد ٦ أطفال، بتتقابل حضوري في مقر صنعة / فاب لاب إيچيبت في المعادي على مدار ٩ سيشنز، بأدوات حقيقية للبرمجة والتصنيع: دوائر وحساسات، وmicro:bit وArduino، وطابعات ثلاثية الأبعاد وماكينات قص بالليزر.</p><p>عندنا ستوديوهين. في ستوديو أولى لتالتة ابتدائي، الأطفال بيخوضوا مهمات إنقاذ وأمان بالدوائر الكهربية وMakey Makey وScratch وmicro:bit والكرتون والأشغال اليدوية وأقلام الـ3D. وفي ستوديو الابتكار بالإلكترونيات لرابعة لستة ابتدائي (من ١٠ لـ ١٢ سنة)، كل طفل بيختار عالم يخترع له — تحت المية، أو منطقة كوارث، أو مصنع، أو محطة فضاء — ويبني بـArduino وmicro:bit والتصميم بالكمبيوتر (CAD) والقص بالليزر والطباعة ثلاثية الأبعاد — ومنها روبوتكس للمبتدئين: يبرمج الأردوينو علشان يحرّك موتورات سيرفو ويقرا الحساسات. ومش محتاج خبرة: فريقنا بيرشّح الستوديو المناسب لسنة طفلك الدراسية واهتماماته.</p>",
+    "overview": "<p>أغلب كورسات التكنولوجيا للأطفال ماشية زي الوصفة: امشي على الخطوات من ١ لـ ١٠، وفي الآخر كل الأطفال يروّحوا بنفس المشروع بالظبط. الستوديو بيشتغل بالعكس: كل طفل بيختار تحدي يهمّه، ويتعلّم اللي محتاجه علشان يحلّه، ويبني مشروعه الخاص لحد ما يشتغل — فكل طفل بيمشي في طريق مختلف.</p><p>الميسّرين عندنا مش بيقفوا قدام السبورة يشرحوا. بيقعدوا جنب الأطفال كمدرّبين، يسألوهم الأسئلة الصح ويتعلموا معاهم. كل ستوديو مجموعة صغيرة لحد ٦ أطفال، بتتقابل حضوري على مدار ٩ سيشنز في مقر صنعة / فاب لاب إيچيبت بالمعادي، أو عند شريكنا FamBam بالقاهرة الجديدة، بأدوات حقيقية للبرمجة والتصنيع: دوائر وحساسات، وmicro:bit وArduino، وطابعات ثلاثية الأبعاد وماكينات قص بالليزر.</p><p>عندنا ستوديوهين. في ستوديو أولى لتالتة ابتدائي، الأطفال بيخوضوا مهمات إنقاذ وأمان بالدوائر الكهربية وMakey Makey وScratch وmicro:bit والكرتون والأشغال اليدوية وأقلام الـ3D. وفي ستوديو الابتكار بالإلكترونيات لرابعة لستة ابتدائي (من ١٠ لـ ١٢ سنة)، كل طفل بيختار عالم يخترع له — تحت المية، أو منطقة كوارث، أو مصنع، أو محطة فضاء — ويبني بـArduino وmicro:bit والتصميم بالكمبيوتر (CAD) والقص بالليزر والطباعة ثلاثية الأبعاد — ومنها روبوتكس للمبتدئين: يبرمج الأردوينو علشان يحرّك موتورات سيرفو ويقرا الحساسات. ومش محتاج خبرة: فريقنا بيرشّح الستوديو المناسب لسنة طفلك الدراسية واهتماماته.</p>",
     "learn": [
       "يلاقوا مشكلة أو فكرة تستاهل يشتغلوا عليها — ويحوّلوها لخطة",
       "يبنوا دوائر بسيطة بلمبات LED وبازر وموتورات ومفاتيح وحساسات",
@@ -334,7 +334,7 @@
       },
       {
         "n": "9",
-        "label": "سيشنز حضوري من ٣ لـ ٤ ساعات في المعادي"
+        "label": "سيشنز حضوري من ٣ لـ ٤ ساعات، في المعادي أو القاهرة الجديدة"
       },
       {
         "n": "6",
@@ -452,19 +452,19 @@
       "أولى لتالتة: أول مشاريع بالدوائر وMakey Makey وScratch وmicro:bit والأشغال اليدوية وأقلام الـ3D",
       "رابعة لستة (من ١٠ لـ ١٢ سنة): ستوديو الابتكار بالإلكترونيات، بـArduino وmicro:bit والـCAD والقص بالليزر والطباعة ثلاثية الأبعاد",
       "الأطفال اللي دماغهم شغّالة طول الوقت بأسئلة زي «طب ده بيشتغل إزاي؟» و«طب لو عملنا كذا إيه اللي هيحصل؟»",
-      "العائلات اللي تقدر تجيب طفلها لسيشنز الويك إند حضوري في المعادي"
+      "العائلات اللي تقدر تجيب طفلها لسيشنز الويك إند حضوري في المعادي أو القاهرة الجديدة"
     ],
     "requirements": [
       "مش محتاج خبرة — الستوديوهات بتبدأ من الصفر",
       "إن الطفل يكون من أولى لستة ابتدائي",
-      "حضور الـ٩ سيشنز في الستوديو بتاعنا في المعادي، القاهرة"
+      "حضور الـ٩ سيشنز كلها، في المعادي أو القاهرة الجديدة"
     ],
     "fees": {
       "title": "الرسوم والحجز",
       "body": "المقدّم بيحجز مكان طفلك. الأولوية لمين يأكّد الأول، ولما الـ٦ أماكن في الستوديو يتملوا، العائلات بتدخل قائمة انتظار.",
       "items": [
         "مجموعات صغيرة لحد ٦ أطفال في كل ستوديو",
-        "٩ سيشنز حضوري من ٣ لـ ٤ ساعات في مقر صنعة / فاب لاب إيچيبت بالمعادي",
+        "٩ سيشنز حضوري من ٣ لـ ٤ ساعات، في فاب لاب إيچيبت بالمعادي أو FamBam بالقاهرة الجديدة",
         "الأطفال بيبنوا بأدوات الستوديو وماكيناته — من الدوائر والـmicro:bit لحد الطابعات ثلاثية الأبعاد وماكينات الليزر",
         "عرض نهائي طفلك بيقدّم فيه مشروعه",
         "كان فيه إمكانية للتقسيط — اسأل فريقنا في المكالمة"
@@ -487,7 +487,7 @@
       },
       {
         "title": "يلا نبني",
-        "body": "طفلك بينضم لمجموعة صغيرة في المعادي لمدة ٩ سيشنز، وفي الآخر بيعرض المشروع اللي بناه."
+        "body": "طفلك بينضم لمجموعة صغيرة في المعادي أو القاهرة الجديدة لمدة ٩ سيشنز، وفي الآخر بيعرض المشروع اللي بناه."
       }
     ],
     "faq": [
@@ -513,7 +513,7 @@
       },
       {
         "q": "الستوديوهات فين؟",
-        "a": "حضوري في مقر صنعة / فاب لاب إيچيبت، فيلا ٣٥، شارع ١٠٠، المعادي، القاهرة — مساحة التصنيع اللي متعلمينا بيستخدموا فيها الطابعات ثلاثية الأبعاد وماكينات الليزر وبنش الإلكترونيات. الستوديوهات مش متاحة أونلاين."
+        "a": "حضوري، في المعادي أو القاهرة الجديدة. في المعادي، الستوديوهات بتتقابل في مقر صنعة / فاب لاب إيچيبت (فيلا ٣٥، شارع ١٠٠)، مساحة التصنيع اللي فيها الطابعات ثلاثية الأبعاد وماكينات الليزر وبنش الإلكترونيات. وفي القاهرة الجديدة، بتتقابل عند شريكنا FamBam. بتختار المكان لما تسجّل. الستوديوهات مش متاحة أونلاين."
       },
       {
         "q": "طفلي هيبني بإيه؟",

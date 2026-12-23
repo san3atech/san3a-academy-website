@@ -17,7 +17,7 @@ faq:
   - q: "How long is a Learning Studio, and how big are the groups?"
     a: "Each studio runs for nine in-person sessions of 3–4 hours each, on weekends. Groups have a maximum of six learners, so every child gets attention and the space to create."
   - q: "Where do the Learning Studios take place?"
-    a: "In person at San3a HQ / Fab Lab Egypt in Maadi, Cairo, where children build with real tools such as circuits, micro:bit, 3D printers and laser cutters."
+    a: "In person, in Maadi or New Cairo. In Maadi, studios meet at San3a HQ / Fab Lab Egypt, where children build with real tools such as circuits, micro:bit, 3D printers and laser cutters. In New Cairo, they meet at FamBam."
   - q: "How do I register my child?"
     a: "Fill in the short form on the Learning Studios page. Our team will contact you within hours to recommend the right studio and share the schedule and fees, and a down payment then reserves your child's seat."
 ---

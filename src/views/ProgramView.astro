@@ -201,7 +201,7 @@ const ON = { 'data-mode': 'online' };
 const projs = (c.projects || []).filter((x) => onl || x.mode !== 'online');
 const projNo = (i) => { const v = projs[i].mode === 'online' ? 'inperson' : 'online'; return projs.slice(0, i + 1).filter((x) => x.mode !== v).length; };
 ---
-<Base lang={lang} title={c.seoTitle || c.title} description={c.seoDescription || c.short} path={path} image={p.image} audience={pathOf(p.audience)} noindex={!isListed(p)} schema={courseSchema} program={p.slug} delivery={!!onl} fontLatin={lang === 'ar'} analytics={!FOR_CHILDREN.has(p.slug)}>
+<Base lang={lang} title={c.seoTitle || c.title} description={c.seoDescription || c.short} path={path} image={p.image} audience={pathOf(p.audience)} noindex={!isListed(p)} schema={courseSchema} program={p.slug} delivery={!!onl} fontLatin={lang === 'ar'} analytics={!FOR_CHILDREN.has(p.slug)} theme={p.audience === 'kids' ? 'kids' : undefined}>
   <section class="ph" data-audience={pathOf(p.audience)}>
     {/* heroImage: a hero photo of its own when the card photo doesn't suit the wide, half-dark hero */}
     <div class="ph-bg"><Img src={heroSrc} alt={(heroOwn ? c.heroImageAlt : c.imageAlt) || ''} sizes="100vw" loading="eager" fetchpriority="high" decoding="async" style={heroFocus ? `object-position:${heroFocus}` : undefined} /></div>

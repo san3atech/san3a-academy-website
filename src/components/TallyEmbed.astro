@@ -12,7 +12,7 @@ import { site } from '../data/site.js';
 interface Props { formId: string; lang: 'en' | 'ar'; product?: string; title: string; height?: number; background?: string; formLang?: 'en' | 'ar'; id?: string; mode?: 'online' | 'inperson'; class?: string }
 const { formId, lang, product, title, height = 640, background, formLang, id, mode, class: cls } = Astro.props;
 // Language of each single-language form in site.tally (update when a form gets an English/Arabic version).
-const FORM_LANG: Record<string, 'en' | 'ar'> = { jaQ1O4: 'ar', xVdl4v: 'ar', WObLzk: 'ar', VL2xLJ: 'ar', '7XqaE2': 'ar', obyQ8e: 'en' };
+const FORM_LANG: Record<string, 'en' | 'ar'> = { jaQ1O4: 'ar', xVdl4v: 'ar', WObLzk: 'ar', aOBVz2: 'en', VL2xLJ: 'ar', '7XqaE2': 'ar', obyQ8e: 'en' };
 const fl = formLang || FORM_LANG[formId];
 const otherLang = !!fl && fl !== lang;
 const L = s(lang);

@@ -2231,3 +2231,26 @@ html[lang="ar"] .details-list b { letter-spacing: 0; text-transform: none; font-
 .details-list span { display: block; font-weight: 600; line-height: 1.45; }
 /* the hero card: six short facts, two even columns */
 .facts-card .info-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+
+/* ---------- pages for children (Base theme 'kids': Learning Studios) ----------
+   Playful, rounded fonts in the page content; the header and footer keep the site's fonts. Fredoka for Latin text,
+   Playpen Sans Arabic for Arabic letters (Latin on the Arabic page falls back to Fredoka). src/lib/fonts.js loads
+   them only on these pages, and the program's Tally forms use the same two fonts. Until a font arrives, the text
+   shows in a font the page already has (Source Sans 3 / Alexandria). `html main[...]` outranks the Arabic rules. */
+main[data-theme="kids"] {
+  --f-kids: "Fredoka", "Fredoka Fallback", "Fredoka Fallback Android", system-ui, sans-serif;
+  --f-display: var(--f-kids); --f-sub: var(--f-kids); --f-body: var(--f-kids);
+  font-family: var(--f-body);
+}
+html[lang="ar"] main[data-theme="kids"] { --f-kids: "Playpen Sans Arabic", "Fredoka", "Fredoka Fallback", "Fredoka Fallback Android", var(--f-ar); }
+/* friendlier headings: no capitals, rounded weight */
+html main[data-theme="kids"] :is(.display, .h-xl, .ph h1, .title-box .t) { text-transform: none; letter-spacing: 0; font-weight: 700; }
+html main[data-theme="kids"] .ph h1 { line-height: 1.08; }
+/* the small labels too: sentence case, like the headings. It reads friendlier, and it is what the fallback font is
+   sized for, so the hero badges keep to one line before Fredoka arrives (in capitals, Arial runs ~3% wider) */
+html main[data-theme="kids"] :is(.badge, .eyebrow, .info-item b, .pcard-kicker) { text-transform: none; letter-spacing: 0; }
+html main[data-theme="kids"] .h-xl { line-height: 1.12; } /* mixed case needs more room than the capitals .h-xl was set for */
+main[data-theme="kids"] :is(h1, h2, h3, .h-xl) { text-wrap: balance; }
+html[lang="ar"] main[data-theme="kids"] :is(.display, .h-xl, .ph h1, .title-box .t) { line-height: 1.45; }
+/* figures and labels that name a font of their own */
+html main[data-theme="kids"] :is(.stat .n, .module .num, .proj .k, .price, .step .k, .cc-stats b, .cr-stats b, .ol-part-h .num, .live-strip .li b, .live-ticker b, .quote .who-q b) { font-family: var(--f-display); }

@@ -76,7 +76,7 @@ export const site = {
     makerDiploma: 'obyQ8e',   // Maker Diploma Application Form
     girlsMake: 'VL2xLJ',      // Girls Make scholarship application
     eduMakers: '7XqaE2',      // EduMakers diploma application (teachers)
-    studios: 'WObLzk',        // Learning Studios (kids, parents register)
+    studios: { en: 'aOBVz2', ar: 'WObLzk' }, // Learning Studios (kids, parents register): English and Arabic forms (owner, 23 Dec 2026)
     partner: { en: '9NQPkQ', ar: 'BE7qyQ' }, // Partner enquiry (organisations): opens as a popup from /partners/#enquire
     online: 'xVdl4v',         // Online bootcamps registration (owner, 13 Dec 2026; Arabic): the announcement bar and the online view of
                               // Physical AI and IoT Explorers. A program's online.product (exact option text) pre-selects it.

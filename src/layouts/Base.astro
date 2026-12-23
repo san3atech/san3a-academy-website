@@ -33,8 +33,9 @@ interface Props {
   delivery?: boolean;      // program pages with an In person / Online toggle: ?mode=online opens the online view
   fontLatin?: boolean;     // Arabic pages with Latin words in the first screen: preload Alexandria's Latin subset too
   analytics?: boolean;     // false: no Google Analytics (or Meta Pixel) on this page, e.g. programs for children (see /privacy/)
+  theme?: 'kids';          // 'kids': playful fonts in the page content (header and footer keep the site's fonts), e.g. Learning Studios
 }
-const { lang, title, description, path, image, audience, noindex = false, type = 'website', schema, altPath, program, imageAlt, published, modified, delivery = false, fontLatin = false, analytics = true } = Astro.props;
+const { lang, title, description, path, image, audience, noindex = false, type = 'website', schema, altPath, program, imageAlt, published, modified, delivery = false, fontLatin = false, analytics = true, theme } = Astro.props;
 const L = s(lang);
 // the online courses' registration form (Tally, owner 13 Dec 2026), opened as a popup by site.js; the link opens it in a new tab without JS
 const onlineForm = site.tally.online;
@@ -105,8 +106,8 @@ const liveConfig = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
-    <style is:inline set:html={fontCss(lang, path)} />
-    {fontPreloads(lang, { latin: fontLatin }).map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <style is:inline set:html={fontCss(lang, path, { kids: theme === 'kids' })} />
+    {fontPreloads(lang, { latin: fontLatin, kids: theme === 'kids' }).map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
     {altPath !== null && <link rel="alternate" hreflang="en" href={enUrl} />}
@@ -159,7 +160,7 @@ const liveConfig = {
       </aside>
     )}
     <Header lang={lang} path={path} altPath={altPath} program={program} audience={audience} />
-    <main id="main">
+    <main id="main" data-theme={theme}>
       <slot />
     </main>
     <Footer lang={lang} />

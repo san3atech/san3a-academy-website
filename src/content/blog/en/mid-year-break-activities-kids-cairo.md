@@ -20,7 +20,7 @@ faq:
   - q: "What materials do I need for a maker plan at home?"
     a: "Mostly things you already have: cardboard boxes, tape, glue, string, rubber bands, paper cups, straws, skewers, bottle caps, plastic bottles, a ruler and a notebook. An adult should handle sharp cutting, and older children can add free browser tools such as Scratch or TinkerCAD."
   - q: "Does San3a Academy run Learning Studios during the mid-year break?"
-    a: "Learning Studios meet in person on weekends in Maadi, and our team confirms the day and time of the next round when you register. From time to time San3a also hosts free demo days and lab tours, and Summer Studios are planned for summer 2027. Register through the form on the Learning Studios page to hear about the next opening."
+    a: "Learning Studios meet in person on weekends in Maadi or New Cairo, and our team confirms the day and time of the next round when you register. From time to time San3a also hosts free demo days and lab tours, and Summer Studios are planned for summer 2027. Register through the form on the Learning Studios page to hear about the next opening."
 ---
 
 The last exam is over, the school bag is in the corner, and by day two you hear it: *"I'm bored."* Then the tablet comes out and the break disappears into a blur of short videos. Most lists of **school holiday activities for kids in Cairo** point you to malls, play areas and cinemas. Those are fun, but they're also pricey and over in an afternoon.
@@ -126,9 +126,9 @@ The last day of the plan is the best one. Invite grandparents, cousins or neighb
 
 Presenting builds confidence and shows you what your child really understood, often more clearly than a report card.
 
-## Want more? Demo days and studios in Maadi
+## Want more? Demo days and studios
 
-If the break leaves your child asking for more, San3a Academy's **Learning Studios** are the next step. They're project-based studios for children in Grades 1–6, held in person at San3a HQ / Fab Lab Egypt in Maadi, in small groups of up to six learners. No experience is needed.
+If the break leaves your child asking for more, San3a Academy's **Learning Studios** are the next step. They're project-based studios for children in Grades 1–6, held in person at San3a HQ / Fab Lab Egypt in Maadi or at FamBam in New Cairo, in small groups of up to six learners. No experience is needed.
 
 The studios grow from the same idea as this plan, with real tools and facilitators who sit beside the children as coaches. Instead of "today we learn circuits, then build an alarm", a child says, *"I want to build a flood alarm. What do I need to learn?"* In the Grades 1–3 studio, children build with LEDs, buzzers, motors and switches, Makey Makey with Scratch, micro:bit with sensors, conductive materials, cardboard and crafts, TinkerCAD and 3D pens. Past projects include a Super Mario-style game made with Makey Makey, micro:bit and Scratch, and socks with copper-tape circuits that detect a cat's movement, made for a "rescue a cat owner" mission. Children in Grades 4–6 (ages 10–12) join the "Inventing with Electronics" studio, where they build with Arduino, micro:bit, CAD, laser cutting and 3D printing.
 

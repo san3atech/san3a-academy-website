@@ -601,6 +601,14 @@
       "logo": "/images/partners/fab-lab-egypt.png",
       "logoW": 487,
       "logoH": 160
+    },
+    {
+      "name": "FamBam",
+      "nameAr": "FamBam",
+      "role": {
+        "en": "Learning Studios partner in New Cairo",
+        "ar": "شريك ستوديوهات التعلّم في القاهرة الجديدة"
+      }
     }
   ]
 }

@@ -134,7 +134,7 @@ Red flags: promises that a young child will "build an AI robot in a month," clas
 
 ## Robotics inside San3a Academy's Learning Studios
 
-San3a Academy does not run a separate robotics course for kids. Robotics happens inside our [Learning Studios](../../programs/learning-studios/), project-based studios for children in Grades 1–6, held in person at San3a HQ / Fab Lab Egypt in Maadi, Cairo.
+San3a Academy does not run a separate robotics course for kids. Robotics happens inside our [Learning Studios](../../programs/learning-studios/), project-based studios for children in Grades 1–6, held in person at San3a HQ / Fab Lab Egypt in Maadi, or at FamBam in New Cairo.
 
 Here is what that looks like:
 

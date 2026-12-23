@@ -106,7 +106,7 @@ const sections: Sec[] = (ar ? [
     </ul>
     ${accountsSoon ? '<p>الحسابات غير متاحة بعد. وصفحة تسجيل الدخول تتحقق مما تكتبه داخل متصفحك فقط، فلا ترسله إلى أي جهة ولا تحتفظ به.</p>' : ''}` },
   { id: 'forms', h: 'نماذجنا (Tally)', html: `
-    <p>تعمل نماذج التقديم والاستفسار وقوائم الانتظار والنشرة البريدية على Tally، وهي خدمة نماذج إلكترونية تقدّمها شركة ${ltr('Tally BV')} في بلجيكا. عندما تملأ نموذجًا على موقعنا، تصل إجاباتك إلى Tally التي تحفظها لنا داخل الاتحاد الأوروبي، وتتعامل معها نيابةً عنا. ويُحمَّل كل نموذج من خوادم Tally عندما تقترب منه أثناء التصفح أو عندما تفتحه، وعندها تتلقى Tally عنوان IP الخاص بك وبيانات متصفحك، حتى إن لم تكتب شيئًا.</p>
+    <p>تعمل نماذج التقديم والاستفسار وقوائم الانتظار والنشرة البريدية على Tally، وهي خدمة نماذج إلكترونية تقدّمها شركة ${ltr('Tally BV')} في بلجيكا. عندما تملأ نموذجًا على موقعنا، تصل إجاباتك إلى Tally التي تحفظها لنا داخل الاتحاد الأوروبي، وتتعامل معها نيابةً عنا. ويُحمَّل كل نموذج من خوادم Tally عندما تقترب منه أثناء التصفح أو عندما تفتحه، وعندها تتلقى Tally عنوان IP الخاص بك وبيانات متصفحك، حتى إن لم تكتب شيئًا. وتحمّل بعض النماذج خطوطها من Google Fonts، فتتلقى Google عنوان IP الخاص بك وبيانات متصفحك عند تحميل النموذج.</p>
     <p>ولكي نعرف من أين تأتي الطلبات، قد يتلقى النموذج أيضًا هذه التفاصيل من الصفحة التي كنت عليها:</p>
     <ul>
       <li>الصفحة التي كنت عليها (عنوانها داخل موقعنا)؛</li>
@@ -153,7 +153,7 @@ const sections: Sec[] = (ar ? [
     <p>لإيقاف هذه الرسائل: استخدم رابط إلغاء الاشتراك${wa ? '، أو أرسل كلمة «توقف» أو STOP على واتساب' : ''}، أو راسلنا على ${academy}.</p>` },
   { id: 'sharing', h: 'من يتلقى بياناتك', html: `
     <ul>
-      <li><strong>مقدّمو الخدمات:</strong> Tally (النماذج)، وGoogle (${ga ? 'Google Analytics و' : ''}Gmail وGoogle Workspace ويوتيوب)، وCloudflare (الاستضافة)، وGitHub (الاستضافة الاحتياطية)${wa ? '، وواتساب (المحادثات)' : ''}. يتلقى كل منهم ما يلزم لتقديم خدمته لنا، وفق شروطه الخاصة. وتتلقى شركات الدفع، مثل Kashier وvalU، ما تحتاجه عندما تدفع عبرها.</li>
+      <li><strong>مقدّمو الخدمات:</strong> Tally (النماذج)، وGoogle (${ga ? 'Google Analytics و' : ''}Gmail وGoogle Workspace ويوتيوب وGoogle Fonts)، وCloudflare (الاستضافة)، وGitHub (الاستضافة الاحتياطية)${wa ? '، وواتساب (المحادثات)' : ''}. يتلقى كل منهم ما يلزم لتقديم خدمته لنا، وفق شروطه الخاصة. وتتلقى شركات الدفع، مثل Kashier وvalU، ما تحتاجه عندما تدفع عبرها.</li>
       <li><strong>المدربون وفريق البرنامج:</strong> قائمة المشاركين في البرنامج الذي يقدّمونه: الأسماء وبيانات التواصل وما يحتاجونه لتدريبك. ويعمل بعض المدربين معنا بشكل مستقل أو من خلال مؤسسات شريكة.</li>
       <li><strong>الشركاء والجهات المانحة:</strong> بعض برامجنا يموّلها شركاء أو ننفّذها معهم، مثل المنح الدراسية. وفي هذه البرامج نشارك ما يلزم لاختيار المشاركين وتنفيذ البرنامج وإعداد التقارير عنه، وقد يشمل ذلك اسمك وبيانات التواصل معك وحضورك ونتائجك. وفي غير ذلك نقدّم أرقامًا إجمالية لا أسماء.</li>
       <li><strong>زوار موقعنا:</strong> قصص المتعلمين ويوميات مشروعاتهم، لمن وافق على عرضها.</li>
@@ -210,7 +210,7 @@ const sections: Sec[] = (ar ? [
     </ul>
     ${accountsSoon ? '<p>Accounts are not open yet. The sign-in page checks what you type inside your browser only. It does not send it anywhere or keep it.</p>' : ''}` },
   { id: 'forms', h: 'Our forms (Tally)', html: `
-    <p>Our application, enquiry, waiting-list and newsletter forms run on Tally, an online form service from Tally BV in Belgium. When you fill in a form on our site, your answers go to Tally, which stores them for us in the European Union and handles them on our behalf. Each form loads from Tally’s servers when you scroll near it or open it. At that point Tally receives your IP address and browser details, even if you don’t type anything.</p>
+    <p>Our application, enquiry, waiting-list and newsletter forms run on Tally, an online form service from Tally BV in Belgium. When you fill in a form on our site, your answers go to Tally, which stores them for us in the European Union and handles them on our behalf. Each form loads from Tally’s servers when you scroll near it or open it. At that point Tally receives your IP address and browser details, even if you don’t type anything. Some forms also load their fonts from Google Fonts, so Google receives your IP address and browser details when such a form loads.</p>
     <p>To help us see where applications come from, a form can also receive these details from the page you were on:</p>
     <ul>
       <li>which page you were on (its address on our site);</li>
@@ -257,7 +257,7 @@ const sections: Sec[] = (ar ? [
     <p>To stop: use the unsubscribe link${wa ? ', reply STOP on WhatsApp' : ''}, or email us at ${academy}.</p>` },
   { id: 'sharing', h: 'Who receives your data', html: `
     <ul>
-      <li><strong>Our service providers:</strong> Tally (forms), Google (${ga ? 'Google Analytics, ' : ''}Gmail, Google Workspace and YouTube), Cloudflare (hosting), GitHub (backup hosting)${wa ? ' and WhatsApp (chat)' : ''}. Each receives what it needs to provide its service to us, under its own terms. Payment companies such as Kashier and valU receive what they need when you pay through them.</li>
+      <li><strong>Our service providers:</strong> Tally (forms), Google (${ga ? 'Google Analytics, ' : ''}Gmail, Google Workspace, YouTube and Google Fonts), Cloudflare (hosting), GitHub (backup hosting)${wa ? ' and WhatsApp (chat)' : ''}. Each receives what it needs to provide its service to us, under its own terms. Payment companies such as Kashier and valU receive what they need when you pay through them.</li>
       <li><strong>Instructors and program staff:</strong> the list of people in the program they teach, with names, contact details and what they need to teach you. Some instructors work with us as freelancers or through partner organisations.</li>
       <li><strong>Partners and funders:</strong> some programs are funded or run with partners, for example scholarships. For those programs we share what is needed to choose participants, run the program and report on outcomes. This can include your name, contact details, attendance and results. Otherwise we report totals, not names.</li>
       <li><strong>Visitors to our site:</strong> the stories and project journals of learners who agreed to be featured.</li>

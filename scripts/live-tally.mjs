@@ -21,7 +21,8 @@ const TZ = 'Africa/Cairo';
 // "Last sign-up …" is only worth showing while it is fresh ("12 minutes ago"); "5 days ago" would work against us
 const LAST_SIGNUP_MAX_AGE = 24 * 36e5;
 
-// snapshot key (what the site reads) -> Tally form id
+// snapshot key (what the site reads) -> Tally form id, or one form per language ({ en, ar }, e.g. Learning Studios),
+// whose submissions are added up
 const FORMS = {
   'bootcamps-all': site.tally.bootcamps,
   'learning-studios': site.tally.studios,
@@ -29,6 +30,8 @@ const FORMS = {
   'girls-make': site.tally.girlsMake,
   edumakers: site.tally.eduMakers,
 };
+
+const formIds = (v) => [...new Set(v && typeof v === 'object' ? Object.values(v) : [v])].filter(Boolean);
 
 if (!KEY) { console.error('live-tally: TALLY_API_KEY is not set'); process.exit(1); }
 
@@ -82,9 +85,12 @@ function aggregate(ts) {
 
 try {
   const products = {};
-  for (const [key, id] of Object.entries(FORMS)) {
-    if (!id) continue;
-    products[key] = aggregate(await timestamps(id));
+  for (const [key, form] of Object.entries(FORMS)) {
+    const ids = formIds(form);
+    if (!ids.length) continue;
+    const ts = [];
+    for (const id of ids) ts.push(...(await timestamps(id)));
+    products[key] = aggregate(ts);
   }
   if (!products['bootcamps-all']) throw new Error('bootcamps form missing');
   const sum = (f) => Object.values(products).reduce((a, p) => a + p[f], 0);

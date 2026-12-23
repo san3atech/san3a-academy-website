@@ -22,7 +22,7 @@ faq:
   - q: "Are button batteries and small magnets safe for science projects?"
     a: "Use AA batteries in a holder rather than coin-shaped button batteries with young children, and keep small, strong magnets away from toddlers and younger siblings. Swallowed button batteries and swallowed magnets can both cause serious internal injuries, so go to the emergency department straight away if you suspect either."
   - q: "Where can my child build bigger projects like these in Cairo?"
-    a: "San3a Academy's Learning Studios run in person in Maadi for children in Grades 1–6, in small groups of up to six. Children build their own projects with circuits, micro:bit, Arduino, 3D printers and laser cutters, and no experience is needed."
+    a: "San3a Academy's Learning Studios run in person in Maadi and New Cairo for children in Grades 1–6, in small groups of up to six. Children build their own projects with circuits, micro:bit, Arduino, 3D printers and laser cutters, and no experience is needed."
 ---
 
 It's Sunday night, the science project is due on Thursday, and the class WhatsApp group is already full of volcano photos. You know how this usually ends: a parent up at midnight with a glue gun, and a child who can't quite say what the project shows. The best **science project ideas for kids** are the ones a child can build mostly alone and explain in their own words.
@@ -157,7 +157,7 @@ San3a Academy's [Learning Studios](../../programs/learning-studios/) are built a
 
 - **Grades 1–3** take on rescue and safety missions that lead to fire alarms, rescue vehicles, shelters and escape-route models, or build model houses that combine circuits and crafting.
 - **Grades 4–6 (ages 10–12)** join the Inventing with Electronics Studio: Arduino with mBlock (push buttons, ultrasonic sensors, LEDs, servo motors) and the micro:bit with MakeCode.
-- **Small groups** of up to six, in person in Maadi, over nine sessions ending in a showcase where each child presents their project.
+- **Small groups** of up to six, in person in Maadi or New Cairo, over nine sessions ending in a showcase where each child presents their project.
 - **No experience needed.** Each child learns what their own project needs.
 
 See more on our [school-age programs](../../learners/?stage=school).

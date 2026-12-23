@@ -20,7 +20,7 @@ faq:
   - q: "Isn't coding just more screen time?"
     a: "Creating a game or programming a robot is very different from watching videos. Keep sessions short, start unplugged with younger children and mix coding with hands-on making so screens become a tool, not the whole activity."
   - q: "Where can my child learn coding and robotics in Cairo?"
-    a: "San3a Academy runs Learning Studios for children in Grades 1–6 in Maadi, Cairo, with small groups of no more than six learners exploring coding, electronics and digital fabrication. No prior experience is needed."
+    a: "San3a Academy runs Learning Studios for children in Grades 1–6 in Maadi and New Cairo, with small groups of no more than six learners exploring coding, electronics and digital fabrication. No prior experience is needed."
 ---
 
 Your seven-year-old unlocks the tablet faster than you do, a cousin's son is apparently "learning Python", and every other ad promises your child will build an app by summer. So where should your child start? Is first grade too early? Is sixth grade too late? The honest answer is that **coding for kids** works best when it matches the child's age, not the hype. A six-year-old and an eleven-year-old can both learn to think like programmers, but they need very different tools, activities and amounts of screen time to get there.
@@ -122,7 +122,7 @@ Red flags: promises that a young child will "build an app in four weeks," lesson
 
 ## Coding and Robotics for Kids at San3a Academy
 
-At San3a Academy, children learn by building things they care about. Our [Learning Studios](../../programs/learning-studios/) are project-based studios for kids in Grades 1–6, held in person at San3a HQ in Maadi, Cairo, home of Fab Lab Egypt. Each studio is a small group of no more than six learners exploring coding, electronics and digital fabrication, and no experience is needed.
+At San3a Academy, children learn by building things they care about. Our [Learning Studios](../../programs/learning-studios/) are project-based studios for kids in Grades 1–6, held in person at San3a HQ in Maadi, home of Fab Lab Egypt, or at FamBam in New Cairo. Each studio is a small group of no more than six learners exploring coding, electronics and digital fabrication, and no experience is needed.
 
 Our approach turns the usual lesson around. Instead of "today we learn circuits, then build an alarm," a child says, "I want to build a flood alarm. What do I need to learn?" and the studio helps them learn exactly that. Older children can join studios such as **Inventing with Electronics** for ages 10–12. And because micro:bit, Arduino and ESP32 are all boards San3a teaches, there's always a next step as your child grows.
 

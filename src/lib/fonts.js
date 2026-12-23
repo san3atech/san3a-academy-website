@@ -17,8 +17,11 @@ import { url } from './url.js';
 const LATIN = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
 const LATIN_EXT = 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF';
 const ARABIC = 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC';
+// Playpen Sans Arabic: Arabic letters and the spaces between them, without the Arabic-Indic digits (U+0660-0669,
+// U+06F0-06F9): its ٣ has two teeth and reads as ٢, so digits fall through to Alexandria.
+const PLAYPEN = 'U+0020, U+00A0, U+0600-065F, U+066A-06EF, U+06FA-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC';
 
-// [family, file, weight, unicode-range]
+// [family, file, weight, unicode-range, extra descriptors?]
 const FACES = {
   montserrat: [
     ['Montserrat', 'montserrat-latin', '700 800', LATIN],
@@ -31,6 +34,18 @@ const FACES = {
   arvo: [
     ['Arvo', 'arvo-400-latin', '400', LATIN],
     ['Arvo', 'arvo-700-latin', '700', LATIN],
+  ],
+  // Pages for children (Learning Studios, Base theme 'kids'): playful, rounded fonts, the same ones the program's
+  // Tally forms use. Playpen Sans Arabic only for Arabic letters; Latin on those pages falls back to Fredoka.
+  fredoka: [
+    ['Fredoka', 'fredoka-latin', '300 700', LATIN],
+    ['Fredoka', 'fredoka-latin-ext', '300 700', LATIN_EXT],
+  ],
+  // Playpen draws Arabic smaller than Alexandria (88.5% of its width in regular, 82% in bold, same copy and method):
+  // scaled up to Alexandria's size, so the Arabic text stays as readable as on the other pages and lines break the same
+  playpenArabic: [
+    ['Playpen Sans Arabic', 'playpen-sans-arabic-arabic', '100 500', PLAYPEN, 'size-adjust:113%'],
+    ['Playpen Sans Arabic', 'playpen-sans-arabic-arabic', '600 800', PLAYPEN, 'size-adjust:121.9%'],
   ],
   alexandria: [
     ['Alexandria', 'alexandria-arabic', '400 700', ARABIC],
@@ -73,23 +88,35 @@ const FALLBACKS = {
   ],
 };
 
+// Fredoka (pages for children) while it loads: Arial / Roboto scaled to Fredoka's widths and line metrics, measured
+// with HarfBuzz on the Learning Studios copy (23 Dec 2026; Roboto through the Source Sans 3 ratios above), so the text
+// doesn't move when Fredoka arrives. Latin only: Arabic falls through to Alexandria, which Playpen is sized to match.
+FALLBACKS.fredoka = [
+  ['Fredoka Fallback', ARIAL, '300 500', 100.35, 97.06, 23.52, 0, LATIN],
+  ['Fredoka Fallback', ARIAL_BOLD, '600 700', 93.93, 103.70, 25.13, 0, LATIN],
+  ['Fredoka Fallback Android', ROBOTO, '300 500', 100.47, 96.94, 23.49, 0, LATIN],
+  ['Fredoka Fallback Android', ROBOTO_BOLD, '600 700', 101.74, 95.73, 23.20, 0, LATIN],
+];
+FALLBACKS.playpenArabic = [];
+
 // English pages: just the Arabic glyphs of Alexandria, for the one Arabic link (language switch in the menu);
 // unicode-range keeps it from downloading until that text is shown
 FACES.alexandriaArabic = [FACES.alexandria[0]];
 FALLBACKS.alexandriaArabic = FALLBACKS.alexandria.slice(0, 2);
 
-const familiesFor = (lang, path) => {
+const familiesFor = (lang, path, kids) => {
   const f = lang === 'ar' ? ['alexandria', 'montserrat', 'sourceSans'] : ['montserrat', 'sourceSans', 'arvo'];
   if (lang !== 'ar') f.push(path === '/404/' ? 'alexandria' : 'alexandriaArabic'); // the 404 page has an Arabic half
+  if (kids) f.push('fredoka', ...(lang === 'ar' ? ['playpenArabic'] : []));
   return f;
 };
 
-/** @font-face rules for a page (inline in <head>). */
-export function fontCss(lang, path) {
+/** @font-face rules for a page (inline in <head>). kids: a page for children (Base theme 'kids'). */
+export function fontCss(lang, path, { kids = false } = {}) {
   const out = [];
-  for (const k of familiesFor(lang, path)) {
-    for (const [fam, file, w, range] of FACES[k]) {
-      out.push(`@font-face{font-family:'${fam}';src:url(${url(`/fonts/${file}.woff2`)}) format('woff2');font-weight:${w};font-style:normal;font-display:swap;unicode-range:${range}}`);
+  for (const k of familiesFor(lang, path, kids)) {
+    for (const [fam, file, w, range, extra] of FACES[k]) {
+      out.push(`@font-face{font-family:'${fam}';src:url(${url(`/fonts/${file}.woff2`)}) format('woff2');font-weight:${w};font-style:normal;font-display:swap;unicode-range:${range}${extra ? `;${extra}` : ''}}`);
     }
     for (const [fam, locals, w, sa, asc, desc, gap, range] of FALLBACKS[k]) {
       out.push(`@font-face{font-family:'${fam}';src:${locals.map((n) => `local(${n})`).join(',')};font-weight:${w};size-adjust:${sa}%;ascent-override:${asc}%;descent-override:${desc}%;line-gap-override:${gap}%${range ? `;unicode-range:${range}` : ''}}`);
@@ -101,6 +128,10 @@ export function fontCss(lang, path) {
 /** Fonts the first screen needs, fetched in parallel with the CSS. latin: an Arabic page whose first screen has
  * Latin words (program names such as ESP32, IoT, TinyML) also needs Alexandria's Latin subset early, or the hero's
  * lines can re-wrap when it arrives. */
-export function fontPreloads(lang, { latin = false } = {}) {
-  return (lang === 'ar' ? ['alexandria-arabic', ...(latin ? ['alexandria-latin'] : [])] : ['montserrat-latin', 'source-sans-3-latin']).map((f) => url(`/fonts/${f}.woff2`));
+export function fontPreloads(lang, { latin = false, kids = false } = {}) {
+  // a page for children: the content is in the playful fonts (Fredoka also sets Latin and punctuation on the Arabic page),
+  // and Montserrat / Alexandria's Latin are no longer in its first screen
+  const base = lang === 'ar' ? ['alexandria-arabic', ...(latin && !kids ? ['alexandria-latin'] : [])] : [...(kids ? [] : ['montserrat-latin']), 'source-sans-3-latin'];
+  const play = kids ? [...(lang === 'ar' ? ['playpen-sans-arabic-arabic'] : []), 'fredoka-latin'] : [];
+  return [...base, ...play].map((f) => url(`/fonts/${f}.woff2`));
 }

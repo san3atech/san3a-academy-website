@@ -60,7 +60,7 @@ Program pages embed their Tally form (`site.js → tally`):
 | `makerDiploma` | `obyQ8e` Maker Diploma application |
 | `girlsMake` | `VL2xLJ` Girls Make scholarship application |
 | `eduMakers` | `7XqaE2` EduMakers application (teachers) |
-| `studios` | `WObLzk` Learning Studios (parents) |
+| `studios` | `{ en: aOBVz2, ar: WObLzk }` Learning Studios (parents), one form per language |
 
 The embed forwards the page's query string to the form's hidden fields (`utm_*`, `fbclid`, `originPage`). Each program can pre-select its product through `tally.product`. For this to work, the form's product question must use the `product` hidden field as its default answer.
 
