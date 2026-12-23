@@ -116,7 +116,7 @@ const HERO_SIZES = '(max-width: 900px) 100vw, (max-width: 1100px) and (orientati
               <div class="frame"><Img class="photo" src={sl.image} alt={t(sl.alt, lang)} width="800" height="880" sizes={HERO_SIZES}
                 style={`object-position:${sl.focus || '50% 50%'}`} deferred={i > 0}
                 loading={i === 0 ? 'eager' : undefined} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" /></div>
-              <a class="title-box hero-box" href={lp(lang, sl.href)} tabindex={i === 0 ? undefined : '-1'}>
+              <a class="title-box hero-box" href={lp(lang, sl.href)} tabindex={i === 0 ? undefined : '-1'} data-card>
                 <span class="t">{t(sl.label, lang)}</span>
                 <span class="s"><span class="s-txt" set:html={bidiHtml(t(sl.line, lang), lang)} /> <Icon name="arrow" class="arrow" /></span>
               </a>

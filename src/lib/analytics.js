@@ -10,6 +10,7 @@ export const NO_ANALYTICS = new Set([
   '/programs/girls-make/',
   '/news/girls-make-2027-applications-open/',
   '/blog/girls-make-2027-how-to-apply/',
+  '/blog/girls-in-stem-egypt/', // a Girls Make article about a participant (owner, 23 Dec 2026)
   '/partners/cases/girls-make-chevron/',
 ]);
 export const tracked = (path) => !NO_ANALYTICS.has(path);

@@ -82,26 +82,27 @@ Counts older than `liveMaxAgeHours` (6 hours) are hidden, so a stale snapshot ne
 
 ## 5. Analytics
 
-Set `ga4Id` and/or `metaPixelId` in `src/data/site.js`. `public/js/site.js` then sends these events. It never sends names, email addresses, phone numbers, form answers or messages, and a click sends one event at most. The pages listed in `src/lib/analytics.js` (programs for children, and the Girls Make pages about them) load no analytics and send nothing.
+Set `ga4Id` and/or `metaPixelId` in `src/data/site.js`. `public/js/site.js` then sends these events. It never sends names, email addresses, phone numbers, form answers or messages (the searches also keep anything that looks like an email address or a phone number out of the page address), and a click sends one event at most (leaving the program search box also reports a search still waiting, so a click that leaves the page doesn't lose it). The pages listed in `src/lib/analytics.js` (programs for children, and the Girls Make pages about them) load no analytics and send nothing.
 
 | Event | When | Parameters |
 | --- | --- | --- |
-| `cta_click` | a main button (a `.btn` link) or a program card with no event of its own | `cta_target` (path and #hash only), `section` |
+| `cta_click` | a main button (a `.btn` link) or a program card (`[data-card]`: catalogue and related cards, the home hero's program boxes, a blog post's program card) with no event of its own | `cta_target` (path and #hash only), `section` |
 | `whatsapp_click` | any link that opens a WhatsApp chat, and Send in the chat box | `section` (the chat box adds `method`, `topic`) |
 | `email_click`, `phone_click` | any `mailto:` / `tel:` link | `section` |
 | `language_switch` | the language switch (header, phone menu) | `page_language`: the new language |
 | `program_filter` | a filter chip in the catalogue (Clear all sends `all` / `all`) | `filter_name`, `filter_value` |
-| `view_search_results` | the catalogue search: 1.5 s after typing stops, 3+ letters, once per search | `search_term` |
+| `view_search_results` | the catalogue search: 1.5 s after typing stops (at once on Enter or leaving the box), and the 404 page's 'Search our programs'; 3+ letters (digits don't count), once per search, never what looks like an email address or a phone number | `search_term` |
 | `video_play` | a Maker Journal video (in place, on Google Drive, the hero's demo), from `journal.js` | `video_id` |
 | `form_view`, `form_start`, `generate_lead` | a Tally form loads, is started, is submitted | `form_id`; `generate_lead` adds `method`: `application`, `online_application`, `partner_enquiry` or `waitlist`, by form (`src/lib/analytics.js`). It also fires a Meta `Lead`. |
 | `form_new_tab` | "Open the form in a new tab" (not a lead) | `form_id` |
 | `sign_up` | the newsletter | `method: newsletter`, `form_id` |
 | buttons with `data-track` | `apply_click`, `interest_click`, `online_apply_click`, `online_waitlist`, `signin_click`, `partner_click`, `delivery_toggle`, `online_announce`, `online_hero_click`, `lms_hero_click`, `lms_waitlist`, `contact_copy_email`, `partner_copy_email` | `section`, `link_text` |
-| the WhatsApp chat box | `whatsapp_chat_open`, `whatsapp_dismiss` | `method` (how it was hidden) |
+| `whatsapp_chat_open` | a tap on the floating WhatsApp button opens the chat box | `section`: `whatsapp_chat` |
+| `whatsapp_dismiss` | the floating WhatsApp button is hidden (×, Escape or a swipe) | `method`: `close`, `escape` or `swipe` |
 
 Every event also carries `page_language` and, on program pages, `program`. `section` is a short English name, the same in both languages: the nearest `data-section` on the page, the site's own bars (`header`, `menu`, `footer`, `announcement`, `whatsapp_chat`, `apply_bar`, `subnav`), or else the nearest English id.
 
-In GA4 (Admin → Data streams → the web stream → Enhanced measurement), turn off **Outbound clicks**, **Form interactions**, **Site search** and, under Page views → advanced settings, **Page changes based on browser history events**. The events above cover them; left on, GA4 would count some clicks and searches twice, and every filter or search keystroke (they update the address) as a page view.
+In GA4 (Admin → Data streams → the web stream → Enhanced measurement), turn off **Form interactions** (GA4's own `form_start` would mix with the Tally one), **Site search** and, under Page views → advanced settings, **Page changes based on browser history events**. The events above cover them; left on, GA4 would count searches twice, and every filter or search keystroke (they update the address) as a page view. **Outbound clicks** stays on (owner, 23 Dec 2026): clicks on outside links that have no event of their own (social, map, journal and article links) are counted, and WhatsApp and new-tab form links also send GA4's own `click` beside the site's event. If you ever turn off Outbound clicks, Scrolls or File downloads, update "What it collects" in `src/views/PrivacyView.astro` (English and Arabic) in the same change.
 
 ## 6. Brand & design system
 

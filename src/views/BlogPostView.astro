@@ -98,7 +98,7 @@ const articleSchema = {
               </details>
             )}
             {program && (
-              <a class="post-prog" href={programHref} data-audience={pathOf(program.audience)}>
+              <a class="post-prog" href={programHref} data-audience={pathOf(program.audience)} data-card>
                 <Img src={program.image} alt="" sizes="88px" loading="lazy" class="pp-img" />
                 <span class="pp-body">
                   <span class="pcard-kicker">{L[`audience_${pathOf(program.audience)}`]} · {L[`type_${program.type}`]}</span>

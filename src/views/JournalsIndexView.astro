@@ -169,7 +169,13 @@ const schema = {
         count.textContent = label(hits);
         // only our own parameters change: campaign tags and anything else stay in the address
         var u = new URLSearchParams(location.search);
-        if (qIn.value.trim()) u.set('q', qIn.value.trim()); else u.delete('q');
+        // an email address or a phone number never goes into the address (analytics records the address; the same
+        // test as personal() in public/js/site.js)
+        var qv = qIn.value.trim(), pv = qv, phone;
+        try { pv = pv.normalize('NFKC'); } catch (e) {}
+        pv = pv.replace(/[\u00AD\u061C\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, '');
+        try { phone = new RegExp('\\p{Nd}(?:[^\\p{L}]{0,3}\\p{Nd}){6,}', 'u'); } catch (e) { phone = /[0-9٠-٩۰-۹](?:[^a-zA-Z\u0621-\u064A]{0,3}[0-9٠-٩۰-۹]){6,}/; }
+        if (qv && pv.indexOf('@') < 0 && !phone.test(pv)) u.set('q', qv); else u.delete('q');
         if (r) u.set('round', r); else u.delete('round');
         if (t) u.set('theme', t); else u.delete('theme');
         if (shown > STEP && hits > STEP) u.set('n', String(Math.min(shown, hits))); else u.delete('n');

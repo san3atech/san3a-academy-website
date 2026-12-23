@@ -11,9 +11,29 @@
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var AR_D = '٠١٢٣٤٥٦٧٨٩';
   var toLatin = function (t) { return t.replace(/[٠-٩]/g, function (c) { return String(AR_D.indexOf(c)); }); };
-  // a phone number: 7+ digits (Latin, Arabic-Indic or Persian), maybe with spaces, dots, dashes or brackets between.
-  // Analytics never sends one (button text, search words).
-  var PHONE_RUN = /\+?[0-9٠-٩۰-۹][0-9٠-٩۰-۹\s().+-]{5,}[0-9٠-٩۰-۹]/;
+  // Analytics never sends an email address or a phone number: not in button text, not in search words, and not in
+  // the page address (the searches below keep such text out of ?q=). Text is first made plain (NFKC turns fullwidth
+  // @ and digits into ordinary ones; invisible direction marks and joiners go); then a phone number is 7 or more
+  // digits in any script with up to 3 non-letters between them, and an email address is anything with an @.
+  var PHONE_RUN, PHONE_ALL;
+  try { PHONE_RUN = new RegExp('\\p{Nd}(?:[^\\p{L}]{0,3}\\p{Nd}){6,}', 'u'); PHONE_ALL = new RegExp(PHONE_RUN.source, 'gu'); }
+  catch (e) { PHONE_RUN = /[0-9٠-٩۰-۹](?:[^a-zA-Z\u0621-\u064A]{0,3}[0-9٠-٩۰-۹]){6,}/; PHONE_ALL = new RegExp(PHONE_RUN.source, 'g'); }
+  var plain = function (s) {
+    s = String(s || '');
+    try { s = s.normalize('NFKC'); } catch (e) { /* old browser: as typed */ }
+    return s.replace(/[\u00AD\u061C\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, '');
+  };
+  var personal = function (s) { s = plain(s); return s.indexOf('@') > -1 || PHONE_RUN.test(s); };
+  // a program search (view_search_results): 3 letters or more (digits don't count), once per search, never what looks
+  // like an email address or a phone number. The catalogue's box and the 404 page's 'Search our programs' use it.
+  var LETTER, searched = Object.create(null);
+  try { LETTER = new RegExp('\\p{L}', 'gu'); } catch (e) { LETTER = /[a-z\u0621-\u064A]/gi; }
+  var reportSearchTerm = function (raw) {
+    var term = String(raw || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    if ((term.match(LETTER) || []).length < 3 || searched[term] || personal(term)) return;
+    searched[term] = 1;
+    track('view_search_results', { search_term: term.slice(0, 100) });
+  };
   var parseNum = function (text) {
     var m = String(text).match(/^(\D{0,6}?)([\d٠-٩][\d٠-٩,٬.]*)(\D{0,12})$/);
     if (!m) return null;
@@ -858,7 +878,7 @@
       var p = new URLSearchParams(location.search);
       p.delete('audience'); // an old ?audience= link has already been turned into ?stage=
       KEYS.forEach(function (k) { if (state[k] !== 'all') p.set(k, state[k]); else p.delete(k); });
-      if (state.q) p.set('q', state.q); else p.delete('q');
+      if (state.q && !personal(state.q)) p.set('q', state.q); else p.delete('q'); // an email or a phone number never goes into the address
       var qs = p.toString();
       var next = location.pathname + (qs ? '?' + qs : '') + location.hash;
       if (next !== location.pathname + location.search + location.hash) { history.replaceState(null, '', next); syncKeep(); }
@@ -880,17 +900,10 @@
         if (v !== was) track('program_filter', { filter_name: k, filter_value: v }); // the chip's own value: the same in both languages
       });
     });
-    // a search is reported once the visitor stops typing (1.5 s, or Enter, or leaving the box), when it has 3
-    // letters or more, and once per search; never when it looks like an email address or a phone number
-    var searched = Object.create(null), searchT = 0, LETTER;
-    try { LETTER = new RegExp('[\\p{L}\\p{N}]', 'gu'); } catch (e) { LETTER = /[0-9a-z\u0621-\u064A]/gi; }
-    var reportSearch = function () {
-      clearTimeout(searchT); searchT = 0;
-      var term = String(state.q || '').replace(/\s+/g, ' ').trim().toLowerCase();
-      if ((term.match(LETTER) || []).length < 3 || searched[term] || /@/.test(term) || PHONE_RUN.test(term)) return;
-      searched[term] = 1;
-      track('view_search_results', { search_term: term.slice(0, 100) });
-    };
+    // a search is reported once the visitor stops typing (1.5 s, or at once on Enter or leaving the box, so a click
+    // that leaves the page doesn't lose it), by the shared rule above
+    var searchT = 0;
+    var reportSearch = function () { clearTimeout(searchT); searchT = 0; reportSearchTerm(state.q); };
     if (input) {
       input.addEventListener('input', function () { state.q = input.value; render(); clearTimeout(searchT); searchT = setTimeout(reportSearch, 1500); });
       input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { input.blur(); reveal(); } });
@@ -1140,6 +1153,11 @@
       else window.fbq('trackCustom', name, data);
     }
   }
+  // the 404 page's "Search our programs" box opens the catalogue with ?q=: that is a program search too
+  d.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (f && f.matches && f.matches('form.nf-search')) { var q = f.querySelector('input[name="q"]'); reportSearchTerm(q && q.value); }
+  });
   // other scripts (journal.js) report through this one, so the same rules apply to them
   d.addEventListener('san3a:track', function (e) { if (e.detail && e.detail.name) track(e.detail.name, e.detail.params); });
   // where on the page a click happened: a short English name, the same in both languages. Page sections carry
@@ -1156,7 +1174,9 @@
   var pathHash = function (a) { try { var u = new URL(a.getAttribute('href'), location.href); return u.pathname + u.hash; } catch (e) { return undefined; } };
   // a button's own words, without any email address or phone number in them (the Copy buttons name what they copy)
   var labelOf = function (el) {
-    var txt = (((el.labels && el.labels[0]) || el).textContent || '').replace(/\S+@\S+/g, ' ').replace(new RegExp(PHONE_RUN.source, 'g'), ' ');
+    var own = (el.labels && el.labels[0]) || el;
+    own = own.querySelector('.lbl-long') || own; // buttons with a long and a short label (header Apply): the long one
+    var txt = plain(own.textContent).replace(/\S+@\S+/g, ' ').replace(PHONE_ALL, ' ');
     return txt.replace(/\s+/g, ' ').trim().slice(0, 60) || undefined;
   };
   // links that open a WhatsApp chat (not WhatsApp's own web pages)
