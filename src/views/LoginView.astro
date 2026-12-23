@@ -38,7 +38,7 @@ const T = ar ? {
   caps: 'زرار Caps Lock شغّال',
   hint_google: 'بتستخدم Gmail؟ الدخول بحساب Google أسرع.', hint_apple: 'بتستخدم iCloud؟ كمّل بحساب Apple.',
   typo: 'قصدك', yes: 'أيوه',
-  consent: 'لما تكمّل، إنت موافق تستقبل إيميلات الحساب من صنعة أكاديمي. عمرنا ما بنشارك إيميلك.',
+  consent: 'لما تكمّل، إنت موافق تستقبل إيميلات الحساب من صنعة أكاديمي.', consent_more: 'التفاصيل في', consent_link: 'سياسة الخصوصية',
   switch_up: 'جديد هنا؟', switch_up_a: 'اعمل حساب', switch_in: 'عندك حساب؟', switch_in_a: 'ادخل',
   soon_t: 'الحسابات هتفتح مع منصة التعلّم قريب جدًا', soon_b: 'تسجيل الدخول هيشتغل هنا أول ما منصة التعلّم تفتح. سيب إيميلك وهنبلّغك أول واحد.',
   soon_btn: 'بلّغني أول ما تفتح', soon_alt: 'شوف البرامج',
@@ -60,7 +60,7 @@ const T = ar ? {
   caps: 'Caps Lock is on',
   hint_google: 'Using Gmail? Continue with Google is the quickest.', hint_apple: 'Using iCloud? Continue with Apple.',
   typo: 'Did you mean', yes: 'Yes',
-  consent: 'By continuing, you agree to get account emails from San3a Academy. We never share your email.',
+  consent: 'By continuing, you agree to get account emails from San3a Academy.', consent_more: 'See our', consent_link: 'privacy policy',
   switch_up: 'New here?', switch_up_a: 'Create an account', switch_in: 'Already have an account?', switch_in_a: 'Sign in',
   soon_t: 'Accounts open with our LMS, very soon', soon_b: 'Sign-in will work here as soon as our learning platform opens. Leave your email and we’ll tell you first.',
   soon_btn: 'Notify me when it opens', soon_alt: 'Explore programs',
@@ -146,7 +146,7 @@ const ICON = {
           {withEmail && (
             <>
               {socials.length > 0 && <p class="auth-or"><span>{T.or}</span></p>}
-              <form class="auth-form" data-auth-form novalidate>
+              <form class="auth-form" data-auth-form novalidate action="javascript:void(0)">
                 <div class="auth-field" data-only="signup" hidden>
                   <label for="auth-name">{T.name}</label>
                   <input id="auth-name" name="name" type="text" autocomplete="name" autocapitalize="words" aria-describedby="auth-name-err" />
@@ -197,7 +197,7 @@ const ICON = {
             <button type="button" class="auth-link auth-back" data-auth-back>{T.back}</button>
           </div>
 
-          <p class="auth-consent">{T.consent}</p>
+          <p class="auth-consent">{T.consent} {T.consent_more} <a href={lp(lang, '/privacy/')}>{T.consent_link}</a>.</p>
         </div>
       </div>
     </div>
@@ -296,6 +296,8 @@ const ICON = {
   .auth-back { margin-top: 10px; }
   .auth-body { flex: 1; display: flex; flex-direction: column; }
   .auth-consent { margin: auto 0 0; padding-top: calc(var(--gap) * .8); text-align: center; font-size: .78rem; line-height: 1.45; color: var(--ink-3); }
+  .auth-consent a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+  .auth-consent a:hover { color: var(--red); }
   .auth-done { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 10px 0 4px; }
   .auth-avatar { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--night); color: #fff; font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; background-size: cover; background-position: center; }
   .auth-done-t { margin: 4px 0 0; font-size: 1.05rem; }

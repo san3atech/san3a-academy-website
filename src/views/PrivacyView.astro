@@ -1,0 +1,361 @@
+---
+// Privacy policy (/privacy/, /ar/privacy/). Describes only what the site and its forms really do: check the
+// code and the Tally forms before changing a claim. The Google Analytics text shows only while site.ga4Id is
+// set, the WhatsApp text only while site.whatsapp is set. If site.metaPixelId is ever set, add a Meta Pixel
+// section first. Children's program pages load no Google Analytics (FOR_CHILDREN in ProgramView.astro).
+// The sign-in sentence shows only while site.auth.mode is 'soon'; when accounts open, describe the account service here.
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { lp } from '../lib/url.js';
+import { s } from '../i18n/ui.js';
+import { seo } from '../lib/seo.js';
+import { site } from '../data/site.js';
+interface Props { lang: 'en' | 'ar' }
+const { lang } = Astro.props;
+const L = s(lang);
+const ar = lang === 'ar';
+const S = seo(Astro.site);
+
+// When the policy changes, update this date (shown at the top of the page and in the structured data).
+const UPDATED = '2026-12-23';
+const updatedText = new Intl.DateTimeFormat(ar ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${UPDATED}T12:00:00Z`));
+
+// The company as registered (commercial register extract, October 2026) and the data protection officer (owner, 23 Dec 2026).
+const company = { nameAr: 'شركة صنعة تك لتطوير التصنيع الشخصي', cr: { en: '121578', ar: '١٢١٥٧٨' } };
+const dpo = { name: { en: 'Mohamed Meligy', ar: 'محمد المليجي' }, email: 'meligy@san3atech.com' };
+const v = site.venue;
+const address = ar ? `${v.street.ar}، ${v.locality.ar}، ${v.region.ar}، مصر` : `${v.street.en}, ${v.locality.en}, ${v.region.en}, Egypt`;
+
+const ga = site.ga4Id;
+const gaCookie = ga ? `_ga_${ga.replace(/^G-/, '')}` : '';
+const wa = site.whatsapp;
+const accountsSoon = site.auth?.mode === 'soon';
+
+// small HTML helpers (all text below is ours; nothing comes from visitors)
+const nt = `<span class="sr-only"> (${ar ? 'يُفتح في علامة تبويب جديدة' : L.new_tab})</span>`;
+const ext = (href: string, text: string) => `<a href="${href}" target="_blank" rel="noopener">${text}${nt}</a>`;
+const mail = (addr: string) => `<a href="mailto:${addr}"><bdi dir="ltr">${addr}</bdi></a>`;
+const c = (t: string) => `<code>${t}</code>`;
+const ltr = (t: string) => `<bdi dir="ltr">${t}</bdi>`; // Latin names inside Arabic text
+const hl = ar ? '?hl=ar' : '';
+const LINK = {
+  tally: ext('https://tally.so/help/gdpr', ar ? 'صفحة Tally الخاصة بحماية البيانات (GDPR)' : 'Tally’s GDPR page'),
+  partner: ext(`https://policies.google.com/technologies/partner-sites${hl}`, ar ? 'كيف تستخدم Google معلومات المواقع الإلكترونية أو التطبيقات التي تستفيد من خدماتنا' : 'How Google uses information from sites or apps that use our services'),
+  optout: ext(`https://tools.google.com/dlpage/gaoptout${hl}`, ar ? 'وظيفة المتصفح الإضافية لإيقاف التتبع في «إحصاءات Google»' : 'Google Analytics Opt-out Browser Add-on'),
+  google: ext(`https://policies.google.com/privacy${hl}`, ar ? 'سياسة خصوصية Google' : 'Google’s privacy policy'),
+  whatsapp: ext('https://www.whatsapp.com/legal/privacy-policy', ar ? 'سياسة الخصوصية الخاصة بواتساب' : 'WhatsApp’s privacy policy'),
+};
+const academy = mail(site.email);
+const dpoMail = mail(dpo.email);
+const waNum = ltr(site.whatsappDisplay);
+// the regulator's contact details, from its own site (pdpc.gov.eg, checked 23 Dec 2026)
+const pdpcSite = ext('https://pdpc.gov.eg/', 'pdpc.gov.eg');
+const pdpcMail = mail('info@pdpc.gov.eg');
+const pdpcTel = ltr('17372');
+const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].map(c);
+
+// one block per use of the data: what, lawful basis, how long
+type Use = { t: string; what: string; basis: string; keep: string };
+const uses: Use[] = (ar ? [
+  { t: 'دراسة طلبك وتنفيذ البرنامج', what: 'إجابات طلب الالتحاق، ومنها الإجابات التي كتبتها ولم ترسلها، وبيانات التواصل معك.', basis: 'أن تكون المعالجة لازمة لإبرام عقد لصالحك عند تقديم طلبك، ثم لتنفيذ هذا العقد بعد التحاقك (المادة ٦). وفي حالة الأطفال: موافقة ولي الأمر الكتابية، كما تشترط المادة ١٢ من القانون.', keep: 'سنتان بعد انتهاء البرنامج الذي تقدّمت إليه. بعد ذلك نحذفها، أو نحتفظ بأرقام إجمالية لا تكشف هوية أحد.' },
+  { t: 'الرد على أسئلتك', what: 'نماذج الاستفسار ورسائل البريد الإلكتروني ومحادثات واتساب.', basis: 'موافقتك، التي تمنحها عندما تتواصل معنا (المادة ٦).', keep: 'سنتان بعد آخر تواصل بيننا.' },
+  { t: 'إبلاغك بافتتاح البرامج عبر الإنترنت أو الحسابات', what: 'اسمك وبريدك الإلكتروني ورقم واتساب، والبرامج والطريقة التي اخترتها في نموذج قائمة الانتظار.', basis: 'موافقتك، ويمكنك سحبها في أي وقت.', keep: 'حتى نُبلغك بالافتتاح، ثم سنتان بعد آخر تواصل بيننا.' },
+  { t: 'إرسال النشرة البريدية', what: 'بريدك الإلكتروني، ولغة الصفحة التي اشتركت منها، واسمك الأول والموضوعات التي تهمك إن ذكرتها.', basis: 'موافقتك، ويمكنك سحبها في أي وقت.', keep: 'حتى تلغي اشتراكك، ثم نحذف عنوانك من القائمة، لكننا نحتفظ بسجل موافقتك مدة ثلاث سنوات من تاريخ آخر رسالة أرسلناها إليك، كما يشترط القانون.' },
+  { t: 'تحصيل المدفوعات وإمساك حساباتنا', what: 'إثباتات الدفع والإيصالات.', basis: 'الاتفاق بيننا، والتزامنا القانوني بإمساك السجلات المحاسبية والضريبية (المادة ٦).', keep: 'المدة التي تحددها قوانين الضرائب والمحاسبة.' },
+  { t: 'عرض قصص المتعلمين ومشروعاتهم', what: 'اسم المتعلم وصورته وعمله أو دراسته وكلماته ويوميات مشروعه، لمن وافق على عرضها.', basis: 'موافقتك. وفي حالة الأطفال: موافقة ولي الأمر الكتابية.', keep: 'ما دامت القصة أو اليوميات منشورة على موقعنا. ويمكنك أن تطلب منا حذفها في أي وقت، وسنحذفها.' },
+  ga && { t: 'فهم استخدام الموقع وتحسينه', what: 'بيانات الاستخدام من Google Analytics.', basis: 'حقوقنا المشروعة بصفتنا أصحاب الموقع في معرفة كيف يُستخدم وأي الحملات تنجح، وهو ما يجيزه القانون ما لم يتعارض مع حقوقك وحرياتك الأساسية (المادة ٦). ويمكنك إيقاف ذلك في أي وقت.', keep: '١٤ شهرًا.' },
+  { t: 'الحفاظ على أمان الموقع', what: 'عنوان IP وبيانات المتصفح في سجلات جهات الاستضافة.', basis: 'تمكيننا من الوفاء بالتزامنا بحماية الموقع وبياناتك (المادة ٦).', keep: 'المدة التي تحددها Cloudflare وGitHub لسجلاتهما.' },
+  { t: 'الالتزام بالقانون', what: 'ما يطلبه القانون فقط.', basis: 'تنفيذ التزام قانوني، أو أمر من جهات التحقيق المختصة، أو حكم قضائي (المادة ٦).', keep: 'المدة التي يحددها القانون.' },
+] : [
+  { t: 'Handling your application and running the program', what: 'Your application answers, including answers you typed but didn’t send, and your contact details.', basis: 'Needed to make an agreement with you when you apply, and then to carry it out once you join (Article 6). For children, a parent’s or guardian’s written consent, as Article 12 of the law requires.', keep: '2 years after the program you applied for ends. Then we delete it, or keep only totals that don’t identify anyone.' },
+  { t: 'Answering your questions', what: 'Enquiry forms, emails and WhatsApp chats.', basis: 'Your consent, which you give when you contact us (Article 6).', keep: '2 years after we were last in touch.' },
+  { t: 'Telling you when online programs or accounts open', what: 'Your name, email, WhatsApp number and the programs and format you chose on a waiting-list form.', basis: 'Your consent. You can withdraw it at any time.', keep: 'Until we tell you they have opened, then 2 years after we were last in touch.' },
+  { t: 'Sending our newsletter', what: 'Your email address, the language of the page where you signed up, and your first name and topics if you gave them.', basis: 'Your consent. You can withdraw it at any time.', keep: 'Until you unsubscribe. Then we remove your address from the list, but keep a record of your consent for 3 years after our last email, as the law requires.' },
+  { t: 'Taking payments and keeping our accounts', what: 'Payment confirmations and receipts.', basis: 'Our agreement with you, and our legal duty to keep accounting and tax records (Article 6).', keep: 'As long as tax and accounting law requires.' },
+  { t: 'Sharing learners’ stories and projects', what: 'The name, photo, job or studies, words and project journal of learners who agreed to be featured.', basis: 'Your consent. For children, a parent’s or guardian’s written consent.', keep: 'As long as the story or journal is on our site. Ask us at any time and we will remove it.' },
+  ga && { t: 'Understanding and improving the site', what: 'Usage data from Google Analytics.', basis: 'Our legitimate rights as the site’s owner to know how it is used and which campaigns work. The law allows this unless it conflicts with your fundamental rights and freedoms (Article 6). You can opt out at any time.', keep: '14 months.' },
+  { t: 'Keeping the site secure', what: 'Your IP address and browser details in our hosts’ logs.', basis: 'Enabling us to meet our duty to keep the site and your data secure (Article 6).', keep: 'As long as Cloudflare and GitHub keep their logs.' },
+  { t: 'Meeting legal duties', what: 'Only what the law requires.', basis: 'A legal obligation, an order from the competent investigation authorities, or a court ruling (Article 6).', keep: 'As long as the law requires.' },
+]).filter(Boolean) as Use[];
+const DT = ar ? { what: 'ما نستخدمه', basis: 'الأساس القانوني', keep: 'مدة الاحتفاظ' } : { what: 'What we use', basis: 'Lawful basis', keep: 'How long we keep it' };
+const usesHtml = uses.map((u) => `<h3>${u.t}</h3><dl><dt>${DT.what}</dt><dd>${u.what}</dd><dt>${DT.basis}</dt><dd>${u.basis}</dd><dt>${DT.keep}</dt><dd>${u.keep}</dd></dl>`).join('');
+
+type Sec = { id: string; h: string; html: string };
+const sections: Sec[] = (ar ? [
+  { id: 'who-we-are', h: 'من نحن', html: `
+    <p>صنعة أكاديمي هي الذراع التعليمية لشركة صنعة تك. نحن نُدير هذا الموقع وبرامجنا التعليمية، ونحدد كيف تُستخدم البيانات الشخصية التي تشاركها معنا.</p>
+    <ul>
+      <li><strong>الشركة:</strong> ${company.nameAr}، شركة ذات مسؤولية محدودة مسجّلة في مصر.</li>
+      <li><strong>رقم السجل التجاري:</strong> ${company.cr.ar}، مكتب سجل تجاري استثمار القاهرة.</li>
+      <li><strong>العنوان:</strong> ${address}.</li>
+      <li><strong>البريد الإلكتروني:</strong> ${academy}</li>
+      <li><strong>مسؤول حماية البيانات الشخصية:</strong> ${dpo.name.ar}، ${dpoMail}</li>
+    </ul>` },
+  { id: 'what-we-collect', h: 'البيانات التي نجمعها', html: `
+    <p>نجمع فقط ما ترسله إلينا، وما يرسله متصفحك عندما تستخدم الموقع.</p>
+    <ul>
+      <li><strong>طلبات الالتحاق والاستفسارات:</strong> إجاباتك عن أسئلة نماذجنا، وتختلف الأسئلة بحسب البرنامج. وقد تشمل اسمك، ورقم هاتفك أو رقم واتساب، وبريدك الإلكتروني، وتاريخ ميلادك أو عمرك، ونوعك، وجنسيتك. وقد تشمل أيضًا مكان إقامتك، ورقمك القومي أو رقم جواز سفرك. ونسألك كذلك عن دراستك وعملك ومهاراتك وخططك، وعن أسباب تقدّمك، وكيف عرفت بنا. وتسأل بعض النماذج أيضًا عن جهاز الكمبيوتر المحمول والإنترنت لديك، وعن الوقت المتاح لك، وعن قدرتك على دفع تأمين مسترد. ويطلب بعضها المقعد والسعر اللذين تفضّلهما، أو رمزًا ترويجيًا أو رمز إحالة، أو أنسب وقت للاتصال بك، أو اسم من رشّحنا لك، أو روابط شهاداتك. ولا تطلب نماذجنا أبدًا بيانات بطاقة دفع أو حساب بنكي.</li>
+      <li><strong>طلبات الأطفال:</strong> في البرامج المخصصة للأطفال نطلب اسم ولي الأمر وصلته بالطفل، ورقم هاتفه ورقم واتساب وبريده الإلكتروني. ونطلب أيضًا اسم الطفل وتاريخ ميلاده ومدرسته ونوع المدرسة وصفّه الدراسي. وبحسب البرنامج، قد نطلب كذلك عنوان سكن الطفل، ورقم هاتفه وبريده الإلكتروني، ودراسته وأنشطته واهتماماته، وسبب رغبته في الالتحاق.</li>
+      <li><strong>النشرة البريدية:</strong> بريدك الإلكتروني، ولغة الصفحة التي اشتركت منها، واسمك الأول والموضوعات التي تهمك إن ذكرتها.</li>
+      <li><strong>قوائم الانتظار:</strong> اسمك وبريدك الإلكتروني ورقم واتساب، والبرامج والطريقة التي تفضّلها للتعلّم، عندما تطلب منا إبلاغك بافتتاح البرامج عبر الإنترنت أو الحسابات.</li>
+      ${wa ? '<li><strong>رسائل واتساب:</strong> اسمك ورقمك وما تكتبه، عندما تراسلنا.</li>' : ''}
+      <li><strong>رسائل البريد الإلكتروني:</strong> ما تكتبه إلينا، وعنوان بريدك الإلكتروني.</li>
+      <li><strong>المدفوعات:</strong> عندما تدفع رسومًا أو تأمينًا، نحتفظ بإثبات الدفع الذي ترسله إلينا، مثل اسمك والمبلغ والتاريخ ومرجع التحويل أو المحفظة.</li>
+      <li><strong>القصص والمشروعات:</strong> إذا وافقت على أن نعرض قصتك، ننشر على هذا الموقع اسمك وصورتك وعملك أو دراستك وكلماتك ويوميات مشروعك.</li>
+      ${ga ? '<li><strong>بيانات الاستخدام:</strong> طريقة استخدامك لهذا الموقع، عبر Google Analytics (انظر أدناه).</li>' : ''}
+    </ul>
+    ${accountsSoon ? '<p>الحسابات غير متاحة بعد. وصفحة تسجيل الدخول تتحقق مما تكتبه داخل متصفحك فقط، فلا ترسله إلى أي جهة ولا تحتفظ به.</p>' : ''}` },
+  { id: 'forms', h: 'نماذجنا (Tally)', html: `
+    <p>تعمل نماذج التقديم والاستفسار وقوائم الانتظار والنشرة البريدية على Tally، وهي خدمة نماذج إلكترونية تقدّمها شركة ${ltr('Tally BV')} في بلجيكا. عندما تملأ نموذجًا على موقعنا، تصل إجاباتك إلى Tally التي تحفظها لنا داخل الاتحاد الأوروبي، وتتعامل معها نيابةً عنا.</p>
+    <p>ولكي نعرف من أين تأتي الطلبات، قد يتلقى النموذج أيضًا هذه التفاصيل من الصفحة التي كنت عليها:</p>
+    <ul>
+      <li>الصفحة التي كنت عليها (عنوانها داخل موقعنا)؛</li>
+      <li>الرابط أو الزر الذي فتح النموذج في موقعنا؛</li>
+      <li>لغة الصفحة؛</li>
+      <li>البرنامج الذي اخترته؛</li>
+      <li>معرّفات الحملات الإعلانية في الرابط الذي أوصلك إلينا، مثل ${utm.join(' و')} و${c('fbclid')}.</li>
+    </ul>
+    <p>ولا يتلقى كل نموذج هذه التفاصيل كلها. وعندما تكتب بريدك الإلكتروني في خانة النشرة البريدية أسفل صفحاتنا، ننقله إلى نموذج الاشتراك حتى لا تضطر إلى كتابته مرة أخرى.</p>
+    <p>وبعض نماذجنا يحفظ إجاباتك أثناء الكتابة، لذلك تحتفظ Tally بما كتبته، ويستطيع فريقنا الاطلاع عليه، حتى إن لم ترسل النموذج. وترسل بعض النماذج كل طلب جديد بالبريد الإلكتروني إلى أعضاء من فريقنا. وعندما نحذف إجابات من Tally، تحذفها Tally من نسخها الاحتياطية خلال ٩٠ يومًا. ولمعرفة كيف تحمي Tally إجابات النماذج، اقرأ ${LINK.tally}.</p>` },
+  ga && { id: 'analytics', h: 'Google Analytics', html: `
+    <p>نستخدم Google Analytics 4 («إحصاءات Google»)، وهي خدمة من Google، لنعرف كيف يصل الناس إلى موقعنا وكيف يستخدمونه. فهي تُطلعنا مثلًا على الصفحات والبرامج التي يتصفحها الزوار، وعلى الحملات التي تؤدي إلى تقديم طلبات. ولا نستخدمها في صفحات برامجنا المخصصة للأطفال.</p>
+    <p><strong>طريقة عملها:</strong> عندما تفتح صفحة، يعمل في متصفحك برنامج نصي صغير من Google، ويضع ملفَّي تعريف ارتباط (كوكيز) على موقعنا. يحتوي ملف ${c('_ga')} على رقم عشوائي يتيح لـ Google التعرّف على المتصفح نفسه في الزيارات التالية، ويتتبع ملف ${c(gaCookie)} زياراتك، مثل وقت بدء الزيارة الحالية. ويبقى كلٌّ منهما لمدة أقصاها سنتان.</p>
+    <p><strong>ما تجمعه:</strong> الصفحات التي تزورها ووقت زيارتها، والموقع الإلكتروني أو الإعلان الذي أوصلك إلينا. وتجمع أيضًا الكلمات التي تكتبها في البحث عن البرامج، ونوع جهازك ومتصفحك ولغته وحجم شاشتك، وموقعك الجغرافي التقريبي، مثل المدينة. وتستخدم Google عنوان IP الخاص بك لتحديد موقعك الجغرافي ولتصفية الزيارات غير المرغوب فيها، ثم تتخلص منه، ولا تربطه أبدًا بالرقم العشوائي المحفوظ في ملف تعريف الارتباط. كما تسجّل إعدادات Google الافتراضية بعض التفاعلات تلقائيًا، مثل الوصول إلى نهاية الصفحة والنقر على روابط مواقع أخرى وتنزيل الملفات.</p>
+    <p><strong>الأحداث التي نضيفها:</strong> نسجّل أيضًا نقرك على أزرارنا وروابطنا الرئيسية، مثل التقديم وتسجيل الدخول والبريد الإلكتروني وواتساب، وتبديلك بين عرض الحضور الشخصي وعرض التعلّم عبر الإنترنت. ونسجّل فتح النموذج والبدء فيه وإرساله، والاشتراك في النشرة البريدية${wa ? '، وفتح محادثة واتساب واستخدامها، وإخفاء زر واتساب' : ''}. ومع كل حدث نرسل فقط اسم البرنامج، ولغة الصفحة، ومعرّف النموذج، ونص الزر${wa ? '، وموضوع المحادثة الذي اخترته' : ''}، ووصفًا قصيرًا${wa ? '، مثل الطريقة التي أخفيت بها زر واتساب' : ''}. ولا نرسل أبدًا إجاباتك أو بريدك الإلكتروني أو رسائلك إلى Google Analytics.</p>
+    <p><strong>مدة الاحتفاظ:</strong> تحتفظ Google ببيانات الأحداث هذه ١٤ شهرًا، ثم تحذفها. وقد تبقى التقارير التي تعرض أرقامًا إجمالية فقط مدة أطول.</p>
+    <p><strong>دور Google:</strong> تعالج Google هذه البيانات لتقدّم لنا الخدمة، وقد تستخدمها أيضًا لأغراضها الخاصة، مثل حماية خدماتها وتحسينها. ولمعرفة كيف تستخدمها، اقرأ صفحة Google بعنوان «${LINK.partner}».</p>
+    <p><strong>كيف توقفها:</strong> على الكمبيوتر، ثبّت ${LINK.optout}. وعلى الهاتف، استخدم متصفحًا أو أداة لحظر المحتوى تحظر Google Analytics. أما حذف ملفات تعريف الارتباط أو حظرها فيمنع Google فقط من التعرّف على متصفحك في الزيارات التالية، ولا يوقف إرسال البيانات. ويعمل الموقع بالطريقة نفسها في كل الحالات.</p>` },
+  { id: 'other-services', h: 'خدمات أخرى نستخدمها', html: `
+    <ul>
+      ${wa ? `<li><strong>واتساب:</strong> يمكنك مراسلتنا عبر واتساب على الرقم ${waNum}. وتقدّم شركة ${ltr('WhatsApp LLC')} الأمريكية، التابعة لشركة Meta، خدمة واتساب. وتصل رسائلك إلينا مشفّرة تشفيرًا تامًا بين الطرفين، ونرى نحن اسمك ورقمك ورسائلك. وعندما تضغط زر الإرسال في نافذة المحادثة بموقعنا، يُفتح واتساب وفيه رسالتك واسم الصفحة التي كنت عليها مكتوبين مسبقًا، فيتلقى واتساب هذه المسودة عند فتحه. ولا يصلنا شيء حتى تضغط زر الإرسال داخل واتساب. وتسري على المحادثة ${LINK.whatsapp}.</li>` : ''}
+      <li><strong>يوتيوب:</strong> تأتي مقاطع الفيديو في «يوميات الميكرز» من يوتيوب، وهي خدمة من Google. ولا يُحمَّل الفيديو إلا بعد أن تضغط زر التشغيل، ثم يُعرض في وضع الخصوصية المحسّنة من يوتيوب (${c('youtube-nocookie.com')})، فلا يستخدم يوتيوب هذه المشاهدة لتخصيص ما تراه على يوتيوب أو الإعلانات التي تظهر لك. وعند تشغيله يتلقى يوتيوب عنوان IP الخاص بك وبيانات جهازك، وتسري على ذلك ${LINK.google}. وبعض مقاطع الفيديو روابط إلى Google Drive تُفتح على موقع Google.</li>
+      <li><strong>الاستضافة:</strong> تستضيف شركة ${ltr('Cloudflare, Inc.')} هذا الموقع وتوصل إليك كل صفحاته. ومثل أي جهة استضافة، تتلقى Cloudflare عنوان IP الخاص بك وبيانات متصفحك عند فتح أي صفحة، وقد يُرسل إليها متصفحك تقريرًا إذا تعذّر تحميل صفحة. وتحتفظ GitHub Pages، وهي خدمة من شركة ${ltr('GitHub, Inc.')}، بنسخة احتياطية من الموقع. وإذا فُتحت لك أي صفحة من هذه النسخة الاحتياطية، تسجّل GitHub عنوان IP الخاص بك وتحفظه لأغراض الأمان.</li>
+      <li><strong>البريد الإلكتروني:</strong> نستقبل رسائلك ونرد عليها عبر Gmail وGoogle Workspace، وهما خدمتا البريد والأدوات المكتبية من Google.</li>
+      <li><strong>المدفوعات:</strong> لا نتلقى أي مدفوعات عبر هذا الموقع. وإذا دفعت عبر رابط الدفع الإلكتروني من Kashier، أو بالتقسيط عبر valU أو البنك، فإن هذه الجهة تتعامل مع بيانات بطاقتك أو حسابك وفق شروطها الخاصة.</li>
+    </ul>
+    <p>أما رابط الخريطة وروابط حساباتنا على مواقع التواصل الاجتماعي فتنقلك إلى خرائط Google وفيسبوك وإنستجرام ولينكدإن، ولكل منها سياسة خصوصية خاصة بها. والخطوط المستخدمة في الموقع محفوظة على موقعنا نفسه، فلا يرسل تحميلها أي بيانات إلى جهة أخرى.</p>` },
+  { id: 'cookies', h: 'ملفات تعريف الارتباط والتخزين في المتصفح', html: `
+    <p>يضع هذا الموقع ما يلي فقط:</p>
+    <ul>
+      ${ga ? `<li>${c('_ga')} و${c(gaCookie)}: ملفا تعريف الارتباط الخاصان بـ Google Analytics، الموضحان أعلاه. ويبقيان لمدة أقصاها سنتان.</li>` : ''}
+      ${wa ? `<li>${c('san3a-wa-dismissed')}: إذا أخفيت زر واتساب في موقعنا، نحفظ هذه الملاحظة في ذاكرة الجلسة بمتصفحك (session storage) حتى يبقى الزر مخفيًا. وتُحذف عند إغلاق علامة التبويب، ولا تغادر جهازك أبدًا.</li>` : ''}
+    </ul>
+    <p>وقد تضع Tally ويوتيوب${wa ? ' وواتساب' : ''} ملفات تعريف ارتباط خاصة بها عندما تستخدم نموذجًا أو تشغّل فيديو${wa ? ' أو تفتح محادثة' : ''}. ويمكنك حظر ملفات تعريف الارتباط أو حذفها من إعدادات متصفحك في أي وقت.</p>` },
+  { id: 'how-we-use', h: 'لماذا نستخدم بياناتك', html: `
+    <p>فيما يلي كل استخدام لبياناتك، وأساسه القانوني وفقًا لقانون حماية البيانات الشخصية الصادر بالقانون رقم ١٥١ لسنة ٢٠٢٠، والمدة التي نحتفظ فيها بالبيانات.</p>
+    ${usesHtml}` },
+  { id: 'marketing', h: 'الرسائل التسويقية وإيقافها', html: `
+    <p>نرسل الرسائل التسويقية بطريقتين:</p>
+    <ul>
+      <li><strong>النشرة البريدية:</strong> رسالة إلكترونية واحدة تقريبًا كل شهر، ولا نرسلها إلا لمن اشترك فيها. وفي كل رسالة رابط لإلغاء الاشتراك.</li>
+      ${wa ? '<li><strong>واتساب:</strong> عندما تتقدّم إلى برنامج، نتواصل معك عبر واتساب أو الهاتف بشأن هذا البرنامج: المواعيد والرسوم والخطوات التالية. ولا نراسلك بشأن برامج أخرى إلا إذا وافقت على ذلك.</li>' : ''}
+    </ul>
+    <p>لإيقاف هذه الرسائل: استخدم رابط إلغاء الاشتراك${wa ? '، أو أرسل كلمة «توقف» أو STOP على واتساب' : ''}، أو راسلنا على ${academy}.</p>` },
+  { id: 'sharing', h: 'من يتلقى بياناتك', html: `
+    <ul>
+      <li><strong>مقدّمو الخدمات:</strong> Tally (النماذج)، وGoogle (${ga ? 'Google Analytics و' : ''}Gmail وGoogle Workspace ويوتيوب)، وCloudflare (الاستضافة)، وGitHub (الاستضافة الاحتياطية)${wa ? '، وواتساب (المحادثات)' : ''}. يتلقى كل منهم ما يلزم لتقديم خدمته لنا، وفق شروطه الخاصة. وتتلقى شركات الدفع، مثل Kashier وvalU، ما تحتاجه عندما تدفع عبرها.</li>
+      <li><strong>المدربون وفريق البرنامج:</strong> قائمة المشاركين في البرنامج الذي يقدّمونه: الأسماء وبيانات التواصل وما يحتاجونه لتدريبك. ويعمل بعض المدربين معنا بشكل مستقل أو من خلال مؤسسات شريكة.</li>
+      <li><strong>الشركاء والجهات المانحة:</strong> بعض برامجنا يموّلها شركاء أو ننفّذها معهم، مثل المنح الدراسية. وفي هذه البرامج نشارك ما يلزم لاختيار المشاركين وتنفيذ البرنامج وإعداد التقارير عنه، وقد يشمل ذلك اسمك وبيانات التواصل معك وحضورك ونتائجك. وفي غير ذلك نقدّم أرقامًا إجمالية لا أسماء.</li>
+      <li><strong>زوار موقعنا:</strong> قصص المتعلمين ويوميات مشروعاتهم، لمن وافق على عرضها.</li>
+      <li><strong>الجهات الرسمية:</strong> فقط عندما يُلزمنا القانون بذلك.</li>
+    </ul>
+    <p>نحن لا نبيع بياناتك الشخصية.</p>` },
+  { id: 'children', h: 'الأطفال', html: `
+    <p>بعض برامجنا مخصصة لمن هم دون ١٨ عامًا. ويعدّ القانون المصري بيانات الأطفال بيانات شخصية حساسة، ويشترط لمعالجتها موافقة ولي الأمر الكتابية (المادة ١٢).</p>
+    <p>وفي بعض هذه البرامج يملأ ولي الأمر طلب الالتحاق بنفسه. وفي برامج أخرى يمكن للطفل أن يبدأ الطلب بنفسه، ثم نتواصل مع ولي أمره، ولا يلتحق الطفل بالبرنامج إلا بعد أن يقدّم ولي الأمر موافقته الكتابية. وإذا لم يوافق ولي الأمر، نحذف الطلب.</p>
+    <p>ولا نطلب إلا البيانات التي نحتاجها لتنفيذ البرنامج${ga ? '، ولا نستخدم Google Analytics في صفحات برامجنا المخصصة للأطفال' : ''}. وإذا كان عمرك أقل من ١٨ عامًا، فاستأذن ولي أمرك قبل أن ترسل إلينا بياناتك.</p>` },
+  { id: 'transfers', h: 'نقل البيانات خارج مصر', html: `
+    <p>تحفظ Tally إجابات النماذج داخل الاتحاد الأوروبي. وقد تحفظ Google وCloudflare وGitHub${wa ? ' وواتساب' : ''} البيانات في الولايات المتحدة الأمريكية أو في دول أخرى. كما تمر رسائل البريد التي ترسلها إلينا Tally عن الطلبات الجديدة عبر مزوّد خدمة في الولايات المتحدة. ويحدث هذا النقل عندما تستخدم نماذجنا أو موقعنا${wa ? ' أو محادثتنا' : ''} أو مقاطع الفيديو لدينا. ولا نمرّر إلى أي من مقدّمي الخدمات إلا ما تحتاجه خدمته، ولا نستخدمهم إلا للأغراض الواردة في هذه السياسة.</p>
+    <p>وبعض الشركاء والجهات المانحة لبرامجنا مقرّهم خارج مصر، وقد يتلقون في البرامج التي يموّلونها البيانات الموضحة في قسم «من يتلقى بياناتك».</p>` },
+  { id: 'your-rights', h: 'حقوقك', html: `
+    <p>يمنحك قانون حماية البيانات الشخصية الصادر بالقانون رقم ١٥١ لسنة ٢٠٢٠ الحقوق التالية على بياناتك الشخصية:</p>
+    <ul>
+      <li>أن تعرف البيانات التي نحتفظ بها عنك، وأن تطّلع عليها أو تحصل على نسخة منها؛</li>
+      <li>أن تسحب موافقتك في أي وقت؛</li>
+      <li>أن تطلب تصحيحها أو تعديلها أو تحديثها أو استكمالها أو محوها؛</li>
+      <li>أن تطلب قصر استخدامنا لها على نطاق محدد؛</li>
+      <li>أن تُبلَّغ بأي خرق أو انتهاك لبياناتك؛</li>
+      <li>أن تعترض على استخدامنا لبياناتك أو على نتائجه، متى تعارض ذلك مع حقوقك وحرياتك الأساسية؛</li>
+      <li>أن تقدّم شكوى إلى مركز حماية البيانات الشخصية.</li>
+    </ul>
+    <p>وسحب موافقتك لا يؤثر في ما قمنا به قبل سحبها.</p>
+    <h3>كيف تقدّم طلبًا</h3>
+    <p>راسل مسؤول حماية البيانات الشخصية لدينا على ${dpoMail}، أو راسلنا على ${academy}. اذكر اسمك، ورقم الهاتف أو البريد الإلكتروني الذي استخدمته معنا، وما تريد منا أن نفعله. ويمكن لولي الأمر أن يقدّم طلبًا نيابةً عن طفله. وقد نطلب منك تأكيد هويتك. وسنرد عليك خلال ستة أيام عمل من تاريخ استلام طلبك، كما يشترط القانون.</p>
+    <h3>كيف تقدّم شكوى</h3>
+    <p>يمكنك تقديم شكوى إلى مركز حماية البيانات الشخصية، وهو الجهة المصرية المختصة بحماية البيانات الشخصية، إذا رأيت أننا لم نحمِ بياناتك أو لم نحترم حقوقك، أو إذا لم يُرضِك ردّنا: ${pdpcSite}، أو ${pdpcMail}، أو الخط الساخن ${pdpcTel}. ويصدر المركز قراره في الشكوى خلال ثلاثين يوم عمل. ويمكنك أيضًا اللجوء إلى القضاء.</p>` },
+  { id: 'changes', h: 'التغييرات على هذه السياسة', html: `
+    <p>عندما نغيّر هذه السياسة، ننشر النسخة الجديدة في هذه الصفحة ونغيّر تاريخ «آخر تحديث» في أعلاها. وإذا كان التغيير مهمًا، مثل استخدام جديد لبياناتك، فسنُبلغ المشتركين في النشرة البريدية به أيضًا عبر البريد الإلكتروني.</p>` },
+] : [
+  { id: 'who-we-are', h: 'Who we are', html: `
+    <p>San3a Academy is the education arm of San3a Tech. We run this website and our programs, and we decide how the personal data you share with us is used.</p>
+    <ul>
+      <li><strong>Company:</strong> San3a Tech, a limited liability company registered in Egypt as <bdi lang="ar" dir="rtl">${company.nameAr}</bdi>.</li>
+      <li><strong>Commercial Register number:</strong> ${company.cr.en}, Cairo Investment Commercial Registry Office.</li>
+      <li><strong>Address:</strong> ${address}.</li>
+      <li><strong>Email:</strong> ${academy}</li>
+      <li><strong>Data protection officer:</strong> ${dpo.name.en}, ${dpoMail}</li>
+    </ul>` },
+  { id: 'what-we-collect', h: 'What we collect', html: `
+    <p>We collect only what you send us, and what your browser sends when you use the site.</p>
+    <ul>
+      <li><strong>Applications and enquiries:</strong> your answers to our forms. The questions depend on the program. They can include your name, phone or WhatsApp number, email, date of birth or age, gender and nationality. They can also include where you live and your national ID or passport number. We also ask about your studies, work, skills and plans, why you are applying, and how you heard about us. Some forms also ask about your laptop and internet access, your availability, and whether you can pay a refundable deposit. Some ask for the seat and price option you prefer, a promo or referral code, the best time to call you, the name of the person who recommended us, or links to your certificates. Our forms never ask for card or bank details.</li>
+      <li><strong>Children’s applications:</strong> for programs for children, we ask for the parent’s or guardian’s name, their relationship to the child, and their phone, WhatsApp number and email. We also ask for the child’s name, date of birth, school, type of school and grade. Depending on the program, we may also ask for the child’s home address, the child’s own phone number and email, their studies, activities and interests, and why they want to join.</li>
+      <li><strong>Newsletter:</strong> your email address, the language of the page where you signed up, and your first name and topics if you give them.</li>
+      <li><strong>Waiting lists:</strong> your name, email, WhatsApp number and the programs and format you prefer, when you ask us to tell you when online programs or accounts open.</li>
+      ${wa ? '<li><strong>WhatsApp messages:</strong> your name, number and what you write, when you message us.</li>' : ''}
+      <li><strong>Emails:</strong> what you write to us, and your email address.</li>
+      <li><strong>Payments:</strong> when you pay a fee or a deposit, we keep the payment confirmation you send us, such as your name, the amount, the date and the transfer or wallet reference.</li>
+      <li><strong>Stories and projects:</strong> if you agree to be featured, we publish your name, photo, job or studies, your words and your project journal on this site.</li>
+      ${ga ? '<li><strong>Usage data:</strong> how you use this site, through Google Analytics (see below).</li>' : ''}
+    </ul>
+    ${accountsSoon ? '<p>Accounts are not open yet. The sign-in page checks what you type inside your browser only. It does not send it anywhere or keep it.</p>' : ''}` },
+  { id: 'forms', h: 'Our forms (Tally)', html: `
+    <p>Our application, enquiry, waiting-list and newsletter forms run on Tally, an online form service from Tally BV in Belgium. When you fill in a form on our site, your answers go to Tally, which stores them for us in the European Union and handles them on our behalf.</p>
+    <p>To help us see where applications come from, a form can also receive these details from the page you were on:</p>
+    <ul>
+      <li>which page you were on (its address on our site);</li>
+      <li>which link or button on our site opened the form;</li>
+      <li>the page language;</li>
+      <li>the program you chose;</li>
+      <li>campaign tags in the link that brought you, such as ${utm.join(', ')} and ${c('fbclid')}.</li>
+    </ul>
+    <p>Not every form receives all of them. When you type your email in the newsletter box at the bottom of our pages, we pass it to the sign-up form so you don’t have to type it again.</p>
+    <p>Some of our forms save your answers as you type. So Tally keeps what you entered, and our team can see it, even if you don’t submit the form. Some forms also email each new application to members of our team. When we delete answers in Tally, Tally removes them from its backups within 90 days. To learn how Tally protects form answers, read ${LINK.tally}.</p>` },
+  ga && { id: 'analytics', h: 'Google Analytics', html: `
+    <p>We use Google Analytics 4, a service from Google, to see how people find and use our site. It shows us, for example, which pages and programs people look at and which campaigns lead to applications. We don’t use it on the pages of our programs for children.</p>
+    <p><strong>How it works:</strong> when you open a page, a small script from Google runs in your browser. It sets two cookies on our site. ${c('_ga')} holds a random number that lets Google recognise the same browser on later visits. ${c(gaCookie)} keeps track of your visits, such as when the current visit started. Both last up to 2 years.</p>
+    <p><strong>What it collects:</strong> the pages you visit and when, and the website or ad that sent you. It also collects the words you type in our program search, your device, browser, language and screen size, and your approximate location, such as your city. Google uses your IP address to work out your location and to filter out spam, then discards it. It never links your IP address to the random number in the cookie. Google’s standard settings also record some actions, such as reaching the end of a page, clicking links to other sites and downloading files.</p>
+    <p><strong>Events we add:</strong> we also record when you click our main buttons and links, such as Apply, Sign in, email and WhatsApp, or switch between the in-person and online views. We record when you open, start or submit a form, or sign up for the newsletter${wa ? '. We also record when you open or use our WhatsApp chat, or hide the WhatsApp button' : ''}. With each event we send only the program, the page language, the form ID, the button’s text${wa ? ', the chat topic you picked' : ''} and a short label${wa ? ', such as how you hid the WhatsApp button' : ''}. We never send your answers, your email address or your messages to Google Analytics.</p>
+    <p><strong>How long:</strong> Google keeps this event data for 14 months, then deletes it. Reports that show only totals may be kept longer.</p>
+    <p><strong>Google’s role:</strong> Google processes this data to provide the service to us. Google may also use it for its own purposes, such as keeping its services secure and improving them. To learn how, read Google’s page “${LINK.partner}”.</p>
+    <p><strong>How to opt out:</strong> on a computer, install the ${LINK.optout}. On a phone, use a browser or a content blocker that blocks Google Analytics. Deleting or blocking cookies only stops Google from recognising your browser on later visits. It does not stop the data being sent. The site works the same either way.</p>` },
+  { id: 'other-services', h: 'Other services we use', html: `
+    <ul>
+      ${wa ? `<li><strong>WhatsApp:</strong> you can message us on WhatsApp at ${waNum}. WhatsApp is provided by WhatsApp LLC, a US company that is part of Meta. Your messages are end-to-end encrypted on their way to us, and we see your name, number and messages. Our chat box opens WhatsApp with your message, and the name of the page you were on, already written in. WhatsApp receives this draft when it opens. Nothing reaches us until you press send in WhatsApp. ${LINK.whatsapp} applies to the chat.</li>` : ''}
+      <li><strong>YouTube:</strong> videos in our Maker Journals come from YouTube, a Google service. A video loads only after you press play. It then plays in YouTube’s privacy-enhanced mode (${c('youtube-nocookie.com')}), so YouTube does not use the view to personalise what you see on YouTube or the ads you’re shown. Once it plays, YouTube receives your IP address and device details, and ${LINK.google} applies. Some videos are links to Google Drive, which open on Google’s site.</li>
+      <li><strong>Hosting:</strong> Cloudflare, Inc. hosts this website and delivers every page. Like any web host, Cloudflare receives your IP address and browser details when you load a page, and your browser may report failed page loads to it. GitHub Pages, a service of GitHub, Inc., keeps a backup copy of the site. If the backup ever serves a page to you, GitHub logs and stores your IP address for security.</li>
+      <li><strong>Email:</strong> we receive and answer emails with Gmail and Google Workspace, Google’s email and office services.</li>
+      <li><strong>Payments:</strong> we don’t take payments on this website. If you pay through our online payment link from Kashier, or in instalments with valU or your bank, that company handles your card or account details under its own terms.</li>
+    </ul>
+    <p>Our map link and social media links take you to Google Maps, Facebook, Instagram and LinkedIn, which have their own privacy policies. Our fonts are stored on our own site, so loading them sends nothing to anyone else.</p>` },
+  { id: 'cookies', h: 'Cookies and browser storage', html: `
+    <p>This site sets only these:</p>
+    <ul>
+      ${ga ? `<li>${c('_ga')} and ${c(gaCookie)}: the Google Analytics cookies described above. They last up to 2 years.</li>` : ''}
+      ${wa ? `<li>${c('san3a-wa-dismissed')}: if you hide our WhatsApp button, we save this note in your browser’s session storage so the button stays hidden. It is deleted when you close the tab, and it never leaves your device.</li>` : ''}
+    </ul>
+    <p>Tally, YouTube${wa ? ' and WhatsApp' : ''} may set their own cookies when you use a form, play a video${wa ? ' or open a chat' : ''}. You can block or delete cookies in your browser settings at any time.</p>` },
+  { id: 'how-we-use', h: 'Why we use your data', html: `
+    <p>Here is each way we use your data, its lawful basis under Egypt’s Personal Data Protection Law (Law 151 of 2020), and how long we keep the data.</p>
+    ${usesHtml}` },
+  { id: 'marketing', h: 'Marketing and how to stop it', html: `
+    <p>We send marketing in two ways:</p>
+    <ul>
+      <li><strong>Our newsletter:</strong> about one email a month, only if you signed up. Every email has an unsubscribe link.</li>
+      ${wa ? '<li><strong>WhatsApp:</strong> when you apply, we contact you on WhatsApp or by phone about that program: dates, fees and next steps. We message you about other programs only if you agreed to it.</li>' : ''}
+    </ul>
+    <p>To stop: use the unsubscribe link${wa ? ', reply STOP on WhatsApp' : ''}, or email us at ${academy}.</p>` },
+  { id: 'sharing', h: 'Who receives your data', html: `
+    <ul>
+      <li><strong>Our service providers:</strong> Tally (forms), Google (${ga ? 'Google Analytics, ' : ''}Gmail, Google Workspace and YouTube), Cloudflare (hosting), GitHub (backup hosting)${wa ? ' and WhatsApp (chat)' : ''}. Each receives what it needs to provide its service to us, under its own terms. Payment companies such as Kashier and valU receive what they need when you pay through them.</li>
+      <li><strong>Instructors and program staff:</strong> the list of people in the program they teach, with names, contact details and what they need to teach you. Some instructors work with us as freelancers or through partner organisations.</li>
+      <li><strong>Partners and funders:</strong> some programs are funded or run with partners, for example scholarships. For those programs we share what is needed to choose participants, run the program and report on outcomes. This can include your name, contact details, attendance and results. Otherwise we report totals, not names.</li>
+      <li><strong>Visitors to our site:</strong> the stories and project journals of learners who agreed to be featured.</li>
+      <li><strong>Authorities:</strong> only when the law requires it.</li>
+    </ul>
+    <p>We do not sell your personal data.</p>` },
+  { id: 'children', h: 'Children', html: `
+    <p>Some of our programs are for people under 18. Egyptian law treats children’s data as sensitive, and using it needs the written consent of a parent or legal guardian (Article 12).</p>
+    <p>In some of these programs, a parent fills in the application. In others, a young person can start the application. We then contact their parent or guardian, and the young person can join only once the parent or guardian has given written consent. If the parent or guardian does not consent, we delete the application.</p>
+    <p>We ask only for what we need to run the program${ga ? ', and we don’t use Google Analytics on the pages of our programs for children' : ''}. If you are under 18, please ask your parent or guardian before you send us your details.</p>` },
+  { id: 'transfers', h: 'Transfers outside Egypt', html: `
+    <p>Tally stores form answers in the European Union. Google, Cloudflare, GitHub${wa ? ' and WhatsApp' : ''} may store data in the United States or other countries. The emails Tally sends us about new applications also pass through a provider in the United States. These transfers happen when you use our forms, our site${wa ? ', our chat' : ''} or our videos. We pass each provider only what its service needs, and we use them only for the purposes in this policy.</p>
+    <p>Some partners and funders of our programs are based outside Egypt. For the programs they fund, they may receive the details described in “Who receives your data”.</p>` },
+  { id: 'your-rights', h: 'Your rights', html: `
+    <p>Egypt’s Personal Data Protection Law (Law 151 of 2020) gives you these rights over your personal data:</p>
+    <ul>
+      <li>to know what data we hold about you, and to see it or get a copy;</li>
+      <li>to withdraw your consent at any time;</li>
+      <li>to have it corrected, amended, updated, completed or deleted;</li>
+      <li>to ask us to limit our use of it to a specific scope;</li>
+      <li>to be told about any breach of your data;</li>
+      <li>to object to our use of it, or to its results, when this conflicts with your fundamental rights and freedoms;</li>
+      <li>to complain to the Personal Data Protection Center.</li>
+    </ul>
+    <p>Withdrawing your consent does not affect what we did before you withdrew it.</p>
+    <h3>How to make a request</h3>
+    <p>Email our data protection officer at ${dpoMail}, or write to ${academy}. Tell us your name, the phone number or email you used with us, and what you want us to do. A parent or guardian can make a request for their child. We may ask you to confirm who you are. We will reply within 6 working days of receiving your request, as the law requires.</p>
+    <h3>How to complain</h3>
+    <p>You can complain to the Personal Data Protection Center (PDPC), Egypt’s data protection authority, if you think we have not protected your data or respected your rights, or if you are not happy with our answer: ${pdpcSite}, ${pdpcMail} or hotline ${pdpcTel}. The Center decides on complaints within 30 working days. You can also go to court.</p>` },
+  { id: 'changes', h: 'Changes to this policy', html: `
+    <p>When we change this policy, we publish the new version on this page and change the “Last updated” date at the top. If a change is important, for example a new use of your data, we will also tell newsletter subscribers by email.</p>` },
+]).filter(Boolean) as Sec[];
+
+const C = ar
+  ? { lead: 'توضح هذه الصفحة البيانات الشخصية التي نجمعها عبر هذا الموقع، وسبب جمعها، ومن يتلقاها، ومدة احتفاظنا بها، والحقوق التي تتمتع بها.', updated: 'آخر تحديث:', toc: 'محتويات الصفحة' }
+  : { lead: 'This page explains what personal data we collect through this website, why we collect it, who receives it, how long we keep it and the rights you have.', updated: 'Last updated:', toc: 'On this page' };
+const title = L.privacy_policy;
+const desc = ar
+  ? 'كيف تجمع صنعة أكاديمي البيانات الشخصية من النماذج والنشرة البريدية وواتساب وGoogle Analytics وتستخدمها، وحقوقك وفق القانون المصري رقم ١٥١ لسنة ٢٠٢٠.'
+  : 'How San3a Academy collects and uses personal data from its forms, newsletter, WhatsApp and Google Analytics, and your rights under Egypt’s Law 151 of 2020.';
+const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: S.page(lang, '/privacy/'), inLanguage: lang, dateModified: UPDATED, about: S.orgRef };
+---
+<Base lang={lang} title={title} description={desc} path="/privacy/" schema={schema}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb lang={lang} items={[{ label: L.home, href: '/' }, { label: L.privacy_policy }]} />
+      <span class="eyebrow">{site.name[lang]}</span>
+      <h1 class="display">{L.privacy_policy}</h1>
+      <p class="lead">{C.lead}</p>
+      <p class="pp-updated">{C.updated} <time datetime={UPDATED}>{updatedText}</time></p>
+    </div>
+    <div class="stripe-edge" aria-hidden="true"></div>
+  </section>
+
+  <section class="section">
+    <div class="container pp-layout">
+      <nav class="pp-toc" aria-labelledby="pp-toc-h">
+        <h2 id="pp-toc-h" class="pp-toc-h">{C.toc}</h2>
+        <ol>{sections.map((x) => <li><a href={`#${x.id}`}>{x.h}</a></li>)}</ol>
+      </nav>
+      <div class="prose pp-body">
+        {sections.map((x) => (
+          <section aria-labelledby={x.id}>
+            <h2 id={x.id}>{x.h}</h2>
+            <Fragment set:html={x.html} />
+          </section>
+        ))}
+        <p class="pp-back"><a href={lp(lang, '/contact/')}>{L.nav_contact}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pp-updated { margin: 14px 0 0; color: var(--on-dark-2); font-size: .95rem; }
+  .pp-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .pp-toc { position: sticky; top: calc(var(--header-h) + 20px); max-height: calc(100vh - var(--header-h) - 40px); overflow-y: auto; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper-2); }
+  .pp-toc-h { font-family: var(--f-sub); font-size: 1rem; margin: 0 0 6px; }
+  .pp-toc ol { margin: 0; padding-inline-start: 1.4em; font-size: .95rem; }
+  :global(html[lang="ar"]) .pp-toc ol { list-style-type: arabic-indic; }
+  .pp-toc li { padding-block: 3px; }
+  .pp-toc a { color: var(--ink-2); text-decoration: none; }
+  .pp-toc a:is(:hover, :focus-visible) { color: var(--red); text-decoration: underline; }
+  .pp-body { max-width: 46rem; }
+  :global(html[lang="ar"]) .pp-body { max-width: 40rem; }
+  .pp-body > section:first-child h2 { margin-top: 0; }
+  .pp-body :global(h3) { margin-bottom: .4em; }
+  .pp-body :global(dl) { display: grid; grid-template-columns: 10.5em minmax(0, 1fr); gap: 8px 18px; margin: 0 0 1.4em; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+  .pp-body :global(dt) { font-weight: 700; color: var(--ink); }
+  .pp-body :global(dd) { margin: 0; }
+  .pp-body :global(a) { overflow-wrap: anywhere; }
+  .pp-back { margin-top: 2.2em; padding-top: 1.2em; border-top: 1px solid var(--line-2); }
+  @media (max-width: 900px) {
+    .pp-layout { grid-template-columns: minmax(0, 1fr); }
+    .pp-toc { position: static; max-height: none; }
+  }
+  @media (max-width: 560px) {
+    .pp-body :global(dl) { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .pp-body :global(dd + dt) { margin-top: 10px; }
+  }
+</style>

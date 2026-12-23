@@ -1288,7 +1288,9 @@
         var out = d.createElement('p'); out.className = 'wa-msg wa-msg--out'; out.textContent = msg;
         var note = d.createElement('p'); note.className = 'wa-msg wa-msg--note';
         note.appendChild(d.createTextNode(waForm.getAttribute('data-sent-note') + ' '));
-        var link = d.createElement('a'); link.href = url; link.target = '_blank'; link.rel = 'noopener'; link.textContent = waForm.getAttribute('data-sent-link');
+        // the link's own address leaves the message out (analytics records the address of outbound links); a click opens the full one
+        var link = d.createElement('a'); link.href = 'https://wa.me/' + wa.getAttribute('data-num'); link.target = '_blank'; link.rel = 'noopener'; link.textContent = waForm.getAttribute('data-sent-link');
+        link.addEventListener('click', function (ev) { ev.preventDefault(); window.open(url, '_blank', 'noopener'); });
         note.appendChild(link);
         waLog.appendChild(out); waLog.appendChild(note);
         waLog.scrollTop = waLog.scrollHeight;

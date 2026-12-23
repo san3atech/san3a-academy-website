@@ -1839,6 +1839,8 @@ html[lang="ar"] .nl-title { text-transform: none; font-family: var(--f-ar); font
 .nl-btn { flex: none; height: 48px; }
 .nl-note { margin: 10px 0 0; font-size: var(--fs-meta); color: var(--on-dark-3); display: flex; align-items: center; gap: 6px; }
 .nl-note svg { width: 15px; height: 15px; color: #fff; flex: none; }
+/* inline links in the footer's small print (newsletter note, copyright line) are underlined so they read as links */
+.nl-note a, .footer-bottom a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .nl-status { margin: 8px 0 0; font-size: .92rem; color: #fff; min-height: 0; }
 .nl-status:empty { margin: 0; } /* stays rendered: a live region must exist before its text changes */
 .nl-status:focus { outline: none; }

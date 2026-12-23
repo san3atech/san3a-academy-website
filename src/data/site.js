@@ -45,7 +45,7 @@ export const site = {
   verifyCertificateUrl: 'https://www.makerdiploma.com/alumni-list',
 
   // Analytics (leave empty to disable). Funnel events sent: apply_click, form_view, form_start, generate_lead (Tally submit).
-  ga4Id: '',          // e.g. 'G-XXXXXXXXXX'
+  ga4Id: 'G-3LHSNDDPCH', // e.g. 'G-XXXXXXXXXX'
   metaPixelId: '',    // e.g. '1234567890'
   // Learning platform (Softobia / Odoo LMS): its home, for links once it opens.
   lmsUrl: '',

@@ -62,6 +62,7 @@ const HUB = {
   '/news/': () => newest(news.map(newsDate)),
   '/blog/': () => newest(allPosts.map(postDate)),
   '/contact/': () => view('ContactView'),
+  '/privacy/': () => view('PrivacyView'),
 };
 
 export function GET({ site }) {

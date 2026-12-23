@@ -40,7 +40,7 @@ const nlForm = site.tally.newsletter?.[lang] || site.tally.newsletter?.en;
           </div>
           {/* filled by site.js when the address is missing or malformed (our own bilingual message, not the browser's bubble) */}
           <p class="nl-error" id="nl-error" role="alert" data-nl-error data-missing={L.nl_err_missing} data-invalid={L.nl_err_invalid}></p>
-          <p class="nl-note" id="nl-note"><Icon name="check" /> {L.nl_note}</p>
+          <p class="nl-note" id="nl-note"><Icon name="check" /> <span>{L.nl_note} <a href={lp(lang, '/privacy/')}>{L.privacy_policy}</a></span></p>
           <p class="nl-status" role="status" aria-live="polite" tabindex="-1" data-nl-status data-done-title={L.nl_success} data-done-text={L.nl_success_text} data-opening={L.nl_opening}></p>
         </form>
       </section>
@@ -97,7 +97,7 @@ const nlForm = site.tally.newsletter?.[lang] || site.tally.newsletter?.en;
   </div>
   <div class="container footer-pay"><PayMethods lang={lang} /></div>
   <div class="container footer-bottom">
-    <span>© {year} {site.name[lang]} · {L.rights}</span>
+    <span>© {year} {site.name[lang]} · {L.rights.replace(/\.$/, '')} · <a href={lp(lang, '/privacy/')}>{L.privacy_policy}</a></span>
     <Shapes variant="cluster" class="fb-shapes" />
   </div>
 </footer>
